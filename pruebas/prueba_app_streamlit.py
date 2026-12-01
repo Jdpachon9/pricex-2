@@ -204,6 +204,18 @@ correr_app(st, elecciones={"tablero_fuente": "Pruebas grabadas", "tablero_versio
                            "tablero_producto": "Todos"})
 revisar("55 de 59" in " ".join(t for _, t in st.pantalla), "con la corrida 1 vuelven los 55 aciertos de entonces")
 
+# Versión 3: cuando nada cabe, una opción que sí cabe; cuando hay recomendación, complementos compatibles
+correr_app(st, clics={"Empezar una conversación nueva"})  # sin IA, los mensajes de una conversación se unen
+correr_app(st, "Samsung Galaxy S26 256 GB negro, máximo 3 millones")
+pantalla = " ".join(t for _, t in st.pantalla)
+revisar("Sí cabe en tu presupuesto: Samsung Galaxy A36" in pantalla and "Cambia: otro modelo" in pantalla,
+        "si nada cabe, muestra la tarjeta de la opción que sí cabe y qué cambia")
+correr_app(st, clics={"Empezar una conversación nueva"})
+correr_app(st, "tele de 55 pulgadas que no pase de 2 palos")
+pantalla = " ".join(t for _, t in st.pantalla)
+revisar("También te puede servir" in pantalla and "Soporte de pared de 32 a 55 pulgadas" in pantalla,
+        "con una recomendación, muestra el complemento compatible")
+
 # 2. Con clave (Gemini falso): atiende el equipo de agentes y la conversación cambia el color
 registro_nuevo()
 gemini_falso(ModeloColaborador())

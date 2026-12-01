@@ -1,4 +1,4 @@
-"""PriceX 2.0 en vivo: la página para conversar con el equipo de agentes sobre el catálogo simulado.
+"""Lili en vivo (antes PriceX 2.0): la página para conversar con el equipo de agentes sobre el catálogo simulado.
 
 Dos pestañas: Asistente (la conversación) y Tablero (lo que pasa en la página, que se actualiza con cada mensaje).
 Se publica gratis en Streamlit Community Cloud (ver despliegue/STREAMLIT.md). La clave de Gemini va en los secretos
@@ -40,14 +40,16 @@ EJEMPLOS = [
 ]
 FUENTES = ["Todos los visitantes", "Tu conversación", "Pruebas grabadas"]
 NOMBRE_VERSION = {"sin IA": "Sin IA", "v1": "V1: un agente", "v2": "V2: equipo"}
-MARCA = RAIZ / "marca"          # logo e ícono originales de PriceX (2018)
-LOGO, ICONO = MARCA / "pricex-logo.png", MARCA / "pricex-icono.png"
+MARCA = RAIZ / "marca"          # ícono provisional de Lili; el logo de PriceX (2018) ya no se usa en la página
+ICONO = MARCA / "lili-icono.png"
 AVATAR = {"assistant": str(ICONO)} if ICONO.exists() else {}
 ESTILO_MARCA = """<style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap');
 [data-testid="stDecoration"]{background-image:linear-gradient(90deg,#8D1BF4 0%,#D237F5 55%,#5F1BEE 100%);height:6px}
+.px-nombre{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:3rem;line-height:1;
+  letter-spacing:-.03em;color:#8D1BF4;margin:.4rem 0 .35rem}
 .px-marca{font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:-.01em;
-  color:#16141F;margin:-.35rem 0 .7rem}
+  color:#16141F;margin:0 0 .7rem}
 h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif}
 [data-testid="stSidebar"] .stButton button{justify-content:flex-start;text-align:left;background:#FFFFFF;
   border-color:#E6D6FD}
@@ -63,7 +65,7 @@ def icono_de_pagina():
         return "🛒"
 
 
-st.set_page_config(page_title="PriceX | Asistente de compras (demo)", page_icon=icono_de_pagina(), layout="centered")
+st.set_page_config(page_title="Lili | Asistente de compras", page_icon=icono_de_pagina(), layout="centered")
 
 
 def md(texto):
@@ -201,20 +203,37 @@ def atender(texto):
 
 
 # ---------------------------------------------------------------- cómo se muestra una respuesta
+def linea_de_precio(o):
+    envio = "envío gratis" if not o.get("costo_envio") else f"{pesos(o['costo_envio'])} de envío incluido"
+    llega = f"llega el {fecha_larga(o['llega'])}" if o.get("llega") else "sin fecha de entrega"
+    return f"{pesos(o['total'])} con {envio} · {llega}"
+
+
 def mostrar_opciones(respuesta):
     decision = respuesta.get("decision") or {}
     for o in decision.get("opciones", []):
         with st.container(border=True):
             st.markdown(md(f"**{o['puesto']}. {nombre_publicacion(o)}**"))
-            envio = "envío gratis" if not o.get("costo_envio") else f"{pesos(o['costo_envio'])} de envío incluido"
-            llega = f"llega el {fecha_larga(o['llega'])}" if o.get("llega") else "sin fecha de entrega"
-            st.markdown(md(f"{pesos(o['total'])} con {envio} · {llega}"))
+            st.markdown(md(linea_de_precio(o)))
             detalles = [texto_vendedor(o), texto_calificacion(o)]
             if o.get("cuotas"):
                 detalles.append(f"{o['cuotas']} cuotas sin interés")
             if o.get("leido_del_titulo"):
                 detalles.append("un dato sale del título de la publicación")
             st.caption(md(" · ".join(detalles) + f" · publicación simulada {o['id']}"))
+    alternativa = decision.get("alternativa")
+    if alternativa:  # nada de lo pedido cabía: lo más parecido que sí cabe, y qué cambia
+        a = alternativa["opcion"]
+        with st.container(border=True):
+            st.markdown(md(f"**Sí cabe en tu presupuesto: {nombre_publicacion(a)}**"))
+            st.markdown(md(linea_de_precio(a)))
+            st.caption(md(f"Cambia: {' y '.join(alternativa['cambia'])} · {texto_vendedor(a)} · "
+                          f"publicación simulada {a['id']}"))
+    if decision.get("complementos"):
+        st.caption("También te puede servir")
+        for c in decision["complementos"]:
+            nombre = c["nombre_complemento"][0].upper() + c["nombre_complemento"][1:]
+            st.markdown(md(f"- {nombre} · {pesos(c['total'])} · publicación simulada {c['id']}"))
 
 
 def mostrar_detalles(respuesta, ver_traza):
@@ -359,17 +378,15 @@ def mostrar_tablero():
 html(ESTILO_MARCA)
 if hasattr(st, "logo") and ICONO.exists():
     st.logo(str(ICONO))
-if LOGO.exists():
-    st.image(str(LOGO), width=230)
-else:
-    st.title("PriceX")
-html('<div class="px-marca">Asistente de compras</div>')
-st.markdown("Escribe en una frase lo que quieres comprar. Un equipo de agentes de IA entiende tu pedido, unas reglas "
-            "fijas eligen las 3 mejores opciones y tú decides.")
-st.caption(f"Proyecto de portafolio. Catálogo simulado del {fecha_larga(FECHA_HOY)} de {FECHA_HOY.year}: precios, "
-           "vendedores y entregas son inventados. No está afiliado a Mercado Libre. No escribas datos personales: los "
-           "números de tarjeta, correos y teléfonos se tapan antes de llegar al modelo, y en el plan gratuito Google "
-           "puede usar los mensajes para mejorar sus productos.")
+html('<div class="px-nombre">Lili</div><div class="px-marca">Asistente de compras</div>')
+st.markdown("Hola, soy Lili. Dime qué quieres comprar y te muestro las 3 mejores opciones: un equipo de agentes de "
+            "IA entiende tu pedido, unas reglas fijas eligen y tú decides.")
+st.markdown("**Para acertar, incluye:** el producto (con marca y modelo, si ya sabes cuál), cuánto quieres gastar como "
+            "máximo, el color, el tamaño o la capacidad si te importan, tu ciudad y para cuándo lo necesitas.")
+st.caption(f"Catálogo simulado del {fecha_larga(FECHA_HOY)} de {FECHA_HOY.year}: precios, vendedores y entregas son de "
+           "ejemplo, no reales. No está afiliado a Mercado Libre. No escribas datos personales: los números de tarjeta, "
+           "correos y teléfonos se tapan antes de llegar al modelo, y en el plan gratuito Google puede usar los mensajes "
+           "para mejorar sus productos.")
 
 with st.sidebar:
     st.subheader("Prueba con")
@@ -378,7 +395,7 @@ with st.sidebar:
             estado.conversacion = Conversacion()
             estado.historial = []
             estado.pendiente = ejemplo
-    st.caption("Después de la respuesta, prueba cambiar algo: «¿y en azul?», «mejor de 128», «que llegue mañana».")
+    st.caption("Después de la respuesta, prueba cambiar algo: «¿y en azul?», «mejor de 128 GB», «que llegue mañana».")
     ver_traza = st.toggle("Mostrar qué hizo cada agente", value=True)
     if st.button("Empezar una conversación nueva"):
         estado.conversacion = Conversacion()
@@ -393,7 +410,7 @@ with st.sidebar:
         st.markdown(f"[Código y evaluación en GitHub]({secreto('REPO_URL')})")
 
 pestana_asistente, pestana_tablero = st.tabs(["Asistente", "Tablero"])
-texto = st.chat_input("Ej.: audífonos sony wh-1000xm5 que lleguen mañana a Bogotá", max_chars=MAX_CARACTERES)
+texto = st.chat_input("¿Qué quieres comprar hoy?", max_chars=MAX_CARACTERES)
 texto = texto or estado.pop("pendiente", None)
 
 with pestana_asistente:

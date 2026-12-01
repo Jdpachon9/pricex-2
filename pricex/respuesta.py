@@ -15,6 +15,7 @@ import time
 
 from .config import DIFERENCIA_EMPATE_PRECIO, FECHA_HOY, MIN_OPINIONES, PRODUCTOS
 from .reglas import MOTIVOS, texto_valor
+from .sugerencias import cuota_mensual
 from .texto import decimal, fecha_larga, pesos
 
 REPUTACION = {"5_green": "verde", "4_light_green": "verde claro", "3_yellow": "amarilla"}
@@ -164,7 +165,28 @@ def datos_para_explicar(texto_pedido, pedido, decision, hoy=FECHA_HOY):
         "descartadas": {"total": len(decision["descartes"]),
                         "resumen": resumen_descartes(decision["conteo_descartes"]) if decision["descartes"] else None},
         "mas_cercanas": mas_cercanas(decision) if decision["situacion"] == "sin_resultados" else [],
+        "cuota_mensual": cuota_de_la_mas_cercana(decision),
+        "alternativa_en_presupuesto": datos_alternativa(decision.get("alternativa")),
+        "complementos": [{"nombre": c["nombre_complemento"], "nombre_en_frase": c["nombre_complemento_en_frase"],
+                          "total": pesos(c["total"])} for c in decision.get("complementos") or []],
     }
+
+
+def cuota_de_la_mas_cercana(decision):
+    """Solo cuando nada cabe en el presupuesto y la más cercana tiene cuotas sin interés: cuánto quedaría al mes."""
+    if decision["situacion"] != "fuera_de_presupuesto" or not decision["opciones"]:
+        return None
+    cuota = cuota_mensual(decision["opciones"][0])
+    return pesos(cuota) if cuota else None
+
+
+def datos_alternativa(alternativa):
+    if not alternativa:
+        return None
+    o = alternativa["opcion"]
+    return {"nombre": nombre_publicacion(o), "nombre_en_frase": nombre_en_frase(o), "total": pesos(o["total"]),
+            "envio": "gratis" if not o.get("costo_envio") else pesos(o["costo_envio"]),
+            "llega": fecha_larga(o["llega"]) if o.get("llega") else "sin fecha", "cambia": " y ".join(alternativa["cambia"])}
 
 
 # ---------------------------------------------------------------- plantillas (sin IA)
@@ -191,6 +213,12 @@ def frase_otras(datos):
     return "Otras opciones: " + " y ".join(f"{o['nombre']} por {o['total']}" for o in otras) + "."
 
 
+def frase_complementos(complementos):
+    nombres = [f"{c['nombre_en_frase']} ({c['total']})" for c in complementos]
+    lista = nombres[0] if len(nombres) == 1 else ", ".join(nombres[:-1]) + " y " + nombres[-1]
+    return f"Junto con tu compra, también te puede servir {lista}."
+
+
 def mensaje_plantilla(datos):
     ops, s = datos["opciones"], datos["situacion"]
     descartes = (f"Revisé {datos['revisadas']} publicaciones y descarté {datos['descartadas']['total']}: "
@@ -210,11 +238,19 @@ def mensaje_plantilla(datos):
         partes = [f"Te recomiendo {primera['nombre_en_frase']} por {frase_precio(primera)}.",
                   datos["por_que_la_primera"]]
     partes.append(frase_llegada(primera, datos))
-    if primera.get("cuotas"):
+    if s == "fuera_de_presupuesto" and datos.get("cuota_mensual"):
+        partes.append(f"Con sus {primera['cuotas']}, quedaría en {datos['cuota_mensual']} al mes.")
+    elif primera.get("cuotas"):
         partes.append(f"Tiene {primera['cuotas']}.")
     partes.append(frase_otras(datos))
     if s == "fuera_de_presupuesto":
+        alternativa = datos.get("alternativa_en_presupuesto")
+        if alternativa:
+            partes.append(f"Si te sirve {alternativa['cambia']}, {alternativa['nombre_en_frase']} sí cabe en tu "
+                          f"presupuesto: {frase_precio(alternativa)}.")
         partes.append("¿Quieres subir el presupuesto o cambiar algo del pedido?")
+    elif datos.get("complementos"):
+        partes.append(frase_complementos(datos["complementos"]))
     partes += [descartes, "Tú decides: la compra se hace en el enlace de cada opción."]
     return " ".join(p for p in partes if p)
 
@@ -239,9 +275,9 @@ ACLARACIONES = {
 # ---------------------------------------------------------------- redacción con IA y su verificación
 def instrucciones_redactor():
     return "\n".join([
-        "Eres quien redacta las respuestas de PriceX 2.0, un asistente que ayuda a comparar productos en Mercado "
-        "Libre Colombia. Recibes un JSON con el pedido de la persona y las opciones que ya eligieron las reglas. "
-        "Escribe el mensaje para la persona.",
+        "Eres Lili, una asistente de compras que ayuda a comparar productos en Mercado Libre Colombia. Recibes un "
+        "JSON con el pedido de la persona y las opciones que ya eligieron las reglas. Escribe tu mensaje para la "
+        "persona, en primera persona.",
         "",
         "REGLAS",
         "- Usa solo los datos del JSON. No agregues características, promesas ni opiniones que no estén ahí.",
@@ -252,7 +288,14 @@ def instrucciones_redactor():
         "- Explica en una frase por qué la primera, usando el campo por_que_la_primera.",
         "- Si situacion es \"fuera_de_presupuesto\", dilo primero y muestra la más cercana. Si es "
         "\"sin_resultados\", di que no encontraste opciones que cumplan todo y resume por qué se descartaron.",
-        "- Máximo 90 palabras, en español de Colombia, tratando a la persona de tú, sin emojis.",
+        "- Si viene cuota_mensual, dila como un dato («con sus 12 cuotas sin interés quedaría en $X al mes»), "
+        "sin animar a endeudarse.",
+        "- Si viene alternativa_en_presupuesto, después de la más cercana proponla en una frase y di qué cambia "
+        "(campo cambia). Es una opción, no una corrección.",
+        "- Si vienen complementos, menciónalos al final en una sola frase, como algo opcional.",
+        "- Habla como alguien que sabe de compras y quiere ayudar: frases cortas, primero lo que la persona pidió. "
+        "Sin presión de venta: nada de «aprovecha», «no te lo pierdas» ni urgencias que no estén en el JSON.",
+        "- Máximo 110 palabras, en español de Colombia, tratando a la persona de tú, sin emojis.",
         "- Termina recordando que la persona decide y compra desde el enlace.",
         "",
         "RESPUESTA",

@@ -285,8 +285,9 @@ Detalle de los controles y de cómo auditar una respuesta en [gobierno/README.md
 | `demo` | Página de una sola ventana que reproduce las respuestas grabadas, caso por caso, con el colador de descartes y la traza de los agentes. Se publica con GitHub Pages |
 | `proceso` | Cómo se construyó el proyecto, vuelta por vuelta: qué planteé yo, qué construyó la IA y cómo se midió. Se publica con GitHub Pages |
 | `app.py`, `requirements.txt`, `.streamlit` | La página en vivo: la conversación con el equipo y el tablero |
-| `marca/` | Logo e ícono originales de PriceX (2018), usados en la página en vivo |
-| `despliegue` | Cómo publicar la página en vivo en Streamlit Community Cloud y conectar la hoja de uso |
+| `canales`, `Dockerfile` | Lili en WhatsApp: `canales/whatsapp.py` atiende los mensajes con el mismo equipo y el `Dockerfile` lo empaca para Cloud Run |
+| `marca/` | Logo e ícono originales de PriceX (2018) y el ícono provisional de Lili, que usa la página en vivo |
+| `despliegue` | Cómo publicar la página en vivo en Streamlit Community Cloud y conectar la hoja de uso, y cómo poner a Lili en WhatsApp |
 | `scripts` | `correr_sin_ia.py` corre la versión sin IA; `armar_cuaderno.py` arma el cuaderno; `armar_demo.py` actualiza los datos de la demo |
 
 ## 13. Cómo correrlo
@@ -312,6 +313,8 @@ La última sección del cuaderno imprime las tablas de resultados listas para pe
 **La demo y la página del proceso** se ven con GitHub Pages: en *Settings > Pages*, publica la rama `main` desde la carpeta raíz y quedan en `jdpachon9.github.io/pricex-2/demo/` y `jdpachon9.github.io/pricex-2/proceso/`.
 
 **La página en vivo** se publica gratis en Streamlit Community Cloud: los pasos están en [despliegue/STREAMLIT.md](despliegue/STREAMLIT.md).
+
+**WhatsApp**: el mismo asistente atiende por chat, por ahora como prueba con el número de Meta y hasta 5 personas. Los pasos para conectarlo están en [despliegue/WHATSAPP.md](despliegue/WHATSAPP.md).
 
 ## Referencias
 

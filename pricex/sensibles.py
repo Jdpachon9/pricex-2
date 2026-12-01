@@ -21,7 +21,7 @@ def pasa_luhn(cifras):
 
 
 def tapar_datos_sensibles(texto):
-    """Devuelve el texto con [TARJETA], [CORREO] y [TELEFONO] en lugar de los datos, y la lista de lo que tapó."""
+    """Devuelve el texto con [TARJETA], [CORREO] y [TELÉFONO] en lugar de los datos, y la lista de lo que tapó."""
     tapados = []
 
     def tarjeta(m):
@@ -34,6 +34,6 @@ def tapar_datos_sensibles(texto):
     texto = TARJETA.sub(tarjeta, texto)
     texto, n = CORREO.subn("[CORREO]", texto)
     tapados += ["correo"] * n
-    texto, n = CELULAR.subn("[TELEFONO]", texto)
+    texto, n = CELULAR.subn("[TELÉFONO]", texto)
     tapados += ["telefono"] * n
     return texto, tapados

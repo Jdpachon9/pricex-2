@@ -98,6 +98,8 @@ def evento_de(respuesta, sesion=None, origen="visitante", version=None, marcas=N
         "revisadas": revisadas or 0, "validas": validas or 0, "descartes": dict(descartes),
         "leido_del_titulo": any(o.get("leido_del_titulo") for o in opciones),
         "busquedas_extra": max(0, len(respuesta.get("busquedas") or []) - 1),
+        "alternativa": 1 if decision.get("alternativa") else 0,
+        "complementos": len(decision.get("complementos") or []),
         "agentes": {a: dict(c) for a, c in agentes.items()},
         "consultas": len(llamadas), "tokens_entrada": tokens_entrada, "tokens_salida": tokens_salida,
         "segundos_modelo": round(sum(c.get("segundos") or 0 for c in llamadas), 2),
@@ -437,7 +439,7 @@ COLUMNAS_CSV = ["momento", "origen", "version", "corrida", "conjunto", "accion_o
                 "sesion", "turno", "movimiento", "accion", "situacion", "razon",
                 "producto", "marca", "presupuesto", "total_primera", "brecha", "revisadas", "validas",
                 "leido_del_titulo", "busquedas_extra", "consultas", "tokens_entrada", "tokens_salida",
-                "segundos_modelo", "costo_usd"]
+                "segundos_modelo", "costo_usd", "alternativa", "complementos"]
 
 
 def columna_agente(agente, resultado):
@@ -459,7 +461,8 @@ def fila_de(evento):
 
 # Cómo volver a leer una fila (de la hoja o del CSV) como registro: cada columna con su tipo
 ENTEROS = {"corrida", "turno", "presupuesto", "total_primera", "brecha"}
-CONTEOS = {"revisadas", "validas", "busquedas_extra", "consultas", "tokens_entrada", "tokens_salida"}
+CONTEOS = {"revisadas", "validas", "busquedas_extra", "consultas", "tokens_entrada", "tokens_salida", "alternativa",
+           "complementos"}
 DECIMALES = {"segundos_modelo", "costo_usd"}
 SI_NO = {"accion_ok", "top1", "grave", "entendio"}
 

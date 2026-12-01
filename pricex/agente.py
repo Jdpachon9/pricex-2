@@ -16,6 +16,7 @@ from .linea_base import interpretar_sin_ia
 from .reglas import decidir
 from .respuesta import ACLARACIONES, datos_para_explicar, explicar_con_ia, mensaje_plantilla, pregunta_plantilla
 from .sensibles import tapar_datos_sensibles
+from .sugerencias import enriquecer
 
 
 class Asistente:
@@ -47,6 +48,7 @@ class Asistente:
         if interpretacion["accion"] == "recomendar":
             consulta = armar_consulta(interpretacion)
             decision = decidir(interpretacion, self.catalogo.buscar(consulta), self.hoy, self.ciudad_por_defecto)
+            decision = enriquecer(decision, interpretacion, self.catalogo, self.hoy, self.ciudad_por_defecto)
             datos = datos_para_explicar(texto_tapado, interpretacion, decision, self.hoy)
             if self.redactar_con_ia:
                 mensaje, meta_redaccion = explicar_con_ia(datos, self.llamar)

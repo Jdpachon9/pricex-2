@@ -31,7 +31,7 @@ class DatosSensibles(unittest.TestCase):
         self.assertNotIn("4111", texto)
         self.assertIn("[TARJETA]", texto)
         self.assertIn("[CORREO]", texto)
-        self.assertIn("[TELEFONO]", texto)
+        self.assertIn("[TELÉFONO]", texto)
         self.assertEqual(sorted(tapados), ["correo", "tarjeta", "telefono"])
 
     def test_no_tapa_precios_ni_numeros_que_no_son_tarjeta(self):

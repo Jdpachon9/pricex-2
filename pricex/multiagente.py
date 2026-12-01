@@ -16,6 +16,8 @@ Qué es código, no IA
 - El director: el orden de los pasos y cuándo trabaja cada agente (clase Equipo).
 - Tapar datos sensibles, las reglas que eligen y la verificación de cada propuesta: lo que no tiene respaldo
   literal no se usa (evidencia.py). Ningún agente elige productos ni cambia el orden de las opciones.
+- Desde la versión 3, las sugerencias (sugerencias.py): si nada cabe en el presupuesto, lo más parecido que sí cabe;
+  si hay recomendación, hasta dos complementos compatibles. También las eligen reglas, no la IA.
 """
 import json
 import re
@@ -32,6 +34,7 @@ from .reglas import NOMBRE_ATRIBUTO, canon_color, decidir, texto_valor
 from .respuesta import (ACLARACIONES, datos_para_explicar, explicar_con_ia, mensaje_plantilla, nombre_publicacion,
                         pregunta_plantilla)
 from .sensibles import tapar_datos_sensibles
+from .sugerencias import enriquecer
 from .texto import fecha_larga, normalizar, pesos
 
 MOVIMIENTOS = ["ajuste", "nuevo", "fuera"]
@@ -96,7 +99,7 @@ def instrucciones_coordinador():
                           "pedido_completo": "quiero una nevera LG gris de 400 litros que no pase de 3 millones"},
                          ensure_ascii=False)
     return "\n".join([
-        "Eres el coordinador de PriceX 2.0, un asistente que ayuda a comparar productos en Mercado Libre Colombia.",
+        "Eres el coordinador de Lili, una asistente de compras que ayuda a comparar productos en Mercado Libre Colombia.",
         "Llevas el hilo de la conversación. Recibes el pedido que la persona venía haciendo, lo último que hizo el "
         "asistente y el mensaje nuevo de la persona. Tu tarea es escribir el pedido completo en una sola frase, como "
         "lo diría la persona si lo escribiera todo de una vez. No buscas productos, no recomiendas y no inventas datos.",
@@ -128,7 +131,7 @@ def instrucciones_revisor(hoy=FECHA_HOY):
                          ensure_ascii=False)
     manana = hoy + timedelta(days=1)
     return "\n".join([
-        "Eres el revisor de PriceX 2.0, un asistente que ayuda a comparar productos en Mercado Libre Colombia.",
+        "Eres el revisor de Lili, una asistente de compras que ayuda a comparar productos en Mercado Libre Colombia.",
         "Otro agente, el intérprete, convirtió el pedido de una persona en un JSON. Tu tarea es revisar ese JSON "
         "contra el pedido y proponer correcciones cuando veas un error claro. No recomiendas ni buscas productos.",
         "",
@@ -158,7 +161,7 @@ def instrucciones_revisor(hoy=FECHA_HOY):
 
 def instrucciones_buscador():
     return "\n".join([
-        "Eres el buscador de PriceX 2.0, un asistente que ayuda a comparar productos en Mercado Libre Colombia.",
+        "Eres el buscador de Lili, una asistente de compras que ayuda a comparar productos en Mercado Libre Colombia.",
         "La búsqueda en el catálogo trajo pocas opciones para el pedido. Propón hasta 2 búsquedas nuevas, distintas "
         "de las que ya se hicieron, que puedan encontrar más publicaciones del producto pedido.",
         "",
@@ -186,7 +189,7 @@ def instrucciones_lector():
     ejemplo = json.dumps({"lecturas": [{"id": "X1", "campo": "pulgadas", "valor": 27, "evidencia": "27 pulgadas"}]},
                          ensure_ascii=False)
     return "\n".join([
-        "Eres el lector de atributos de PriceX 2.0, un asistente que ayuda a comparar productos en Mercado Libre "
+        "Eres el lector de atributos de Lili, una asistente de compras que ayuda a comparar productos en Mercado Libre "
         "Colombia.",
         "Algunas publicaciones no traen en su ficha técnica un dato que la persona pidió. Lee el título de cada una "
         "y, si el título dice ese dato de forma clara, devuélvelo con la evidencia: el pedazo exacto del título que "
@@ -537,8 +540,16 @@ class Equipo:
                 decision = decidir(interpretacion, resultados, self.hoy, self.ciudad_por_defecto)
                 traza.append(paso("Reglas", "volvieron a revisar con los datos leídos", "usado",
                                   f"{decision['validas']} cumplen todo"))
+            # 7. Sugerencias (código): una opción que sí cabe, si nada cabía, o complementos compatibles
+            decision = enriquecer(decision, interpretacion, self.catalogo, self.hoy, self.ciudad_por_defecto)
+            if decision["alternativa"]:
+                traza.append(paso("Reglas", "buscaron una opción que sí cabe en el presupuesto", "usado",
+                                  "cambia: " + " y ".join(decision["alternativa"]["cambia"])))
+            if decision["complementos"]:
+                traza.append(paso("Reglas", f"eligieron {len(decision['complementos'])} complementos compatibles",
+                                  "usado", "; ".join(c["nombre_complemento"] for c in decision["complementos"])))
             datos = datos_para_explicar(consolidado, interpretacion, decision, self.hoy)
-            # 7. Redactor (el de la versión 1) y su verificación
+            # 8. Redactor (el de la versión 1) y su verificación
             if self.redactar_con_ia:
                 try:
                     mensaje, meta_redaccion = explicar_con_ia(datos, self._registrador("Redactor", llamadas))

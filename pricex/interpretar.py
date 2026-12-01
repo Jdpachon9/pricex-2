@@ -149,7 +149,7 @@ def instrucciones_interprete(hoy=FECHA_HOY):
         "edicion": None, "condicion": "nuevo", "presupuesto_max": 3000000, "fecha_limite": None, "ciudad": "Cali",
         "pregunta": None, "motivo_aclaracion": None}, ensure_ascii=False)
     return "\n".join([
-        "Eres el intérprete de pedidos de PriceX 2.0, un asistente que ayuda a comparar productos en Mercado "
+        "Eres el intérprete de pedidos de Lili, una asistente de compras que ayuda a comparar productos en Mercado "
         "Libre Colombia.",
         "Tu única tarea es convertir el pedido de una persona en un JSON con los campos de abajo. No recomiendas "
         "productos, no buscas y no inventas datos.",

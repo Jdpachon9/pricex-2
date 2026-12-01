@@ -288,6 +288,7 @@ Detalle de los controles y de cómo auditar una respuesta en [gobierno/README.md
 | `canales`, `Dockerfile` | Lili en WhatsApp: `canales/whatsapp.py` atiende los mensajes con el mismo equipo y el `Dockerfile` lo empaca para Cloud Run |
 | `marca/` | Logo e ícono originales de PriceX (2018) y el ícono provisional de Lili, que usa la página en vivo |
 | `despliegue` | Cómo publicar la página en vivo en Streamlit Community Cloud y conectar la hoja de uso, y cómo poner a Lili en WhatsApp |
+| `PRIVACIDAD.md` | La política de privacidad de la prueba. Meta la pide para publicar la app de WhatsApp |
 | `scripts` | `correr_sin_ia.py` corre la versión sin IA; `armar_cuaderno.py` arma el cuaderno; `armar_demo.py` actualiza los datos de la demo |
 
 ## 13. Cómo correrlo
@@ -314,7 +315,7 @@ La última sección del cuaderno imprime las tablas de resultados listas para pe
 
 **La página en vivo** se publica gratis en Streamlit Community Cloud: los pasos están en [despliegue/STREAMLIT.md](despliegue/STREAMLIT.md).
 
-**WhatsApp**: el mismo asistente atiende por chat, por ahora como prueba con el número de Meta y hasta 5 personas. Los pasos para conectarlo están en [despliegue/WHATSAPP.md](despliegue/WHATSAPP.md).
+**WhatsApp**: el mismo asistente atiende por chat, por ahora como prueba con el número de Meta y hasta 5 personas. Los pasos para conectarlo están en [despliegue/WHATSAPP.md](despliegue/WHATSAPP.md) y la política de privacidad, en [PRIVACIDAD.md](PRIVACIDAD.md).
 
 ## Referencias
 

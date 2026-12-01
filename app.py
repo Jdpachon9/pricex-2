@@ -384,9 +384,10 @@ st.markdown("Hola, soy Lili. Dime qué quieres comprar y te muestro las 3 mejore
 st.markdown("**Para acertar, incluye:** el producto (con marca y modelo, si ya sabes cuál), cuánto quieres gastar como "
             "máximo, el color, el tamaño o la capacidad si te importan, tu ciudad y para cuándo lo necesitas.")
 st.caption(f"Catálogo simulado del {fecha_larga(FECHA_HOY)} de {FECHA_HOY.year}: precios, vendedores y entregas son de "
-           "ejemplo, no reales. No está afiliado a Mercado Libre. No escribas datos personales: los números de tarjeta, "
+           "ejemplo, no reales. Lili no está afiliada a Mercado Libre. No escribas datos personales: los números de tarjeta, "
            "correos y teléfonos se tapan antes de llegar al modelo, y en el plan gratuito Google puede usar los mensajes "
-           "para mejorar sus productos.")
+           "para mejorar sus productos. [Política de privacidad](https://github.com/Jdpachon9/pricex-2/blob/main/"
+           "PRIVACIDAD.md).")
 
 with st.sidebar:
     st.subheader("Prueba con")

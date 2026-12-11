@@ -1,4 +1,4 @@
-# Lili (antes PriceX 2.0)
+# Lili
 
 Un asistente de compras. Uno le escribe como habla («tele de 55 que no pase de 2 palos») y responde con tres opciones y por qué las escogió. La conversación sigue («¿y en azul?») sin tener que repetir todo.
 

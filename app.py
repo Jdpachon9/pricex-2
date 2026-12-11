@@ -1,4 +1,4 @@
-"""Lili en vivo (antes PriceX 2.0): la página para conversar con el equipo de agentes sobre el catálogo simulado.
+"""Lili en vivo: la página para conversar con el equipo de agentes sobre el catálogo simulado.
 
 Dos pestañas: Asistente (la conversación) y Tablero (lo que pasa en la página, que se actualiza con cada mensaje).
 Se publica gratis en Streamlit Community Cloud. La clave de Gemini va en los secretos

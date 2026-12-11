@@ -16,7 +16,7 @@ El asistente toma decisiones que afectan el bolsillo de una persona, así que ca
 
 ## Controles del equipo de agentes (versión 2)
 
-Cada agente propone; el código revisa antes de usar. La regla general: **lo que un agente propone tiene que tener respaldo literal en un texto que no escribió ese agente.** Las comprobaciones están en `pricex/evidencia.py` y se prueban en `pruebas/test_multiagente.py`, con un modelo que acierta todo y uno que hace trampa a propósito.
+Cada agente propone; el código revisa antes de usar. La regla general es que lo que un agente propone tiene que estar, tal cual, en un texto que no escribió él. Las comprobaciones están en `pricex/evidencia.py` y se prueban en `pruebas/test_multiagente.py`, con un modelo que acierta todo y uno que hace trampa a propósito.
 
 | Agente | Qué puede salir mal | Control |
 |---|---|---|

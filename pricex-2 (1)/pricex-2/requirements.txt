@@ -1,3 +1,0 @@
-streamlit>=1.37
-google-genai>=1.0
-gspread>=6.0

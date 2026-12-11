@@ -1,5 +1,4 @@
 # Lili en WhatsApp, lista para Cloud Run. La página de Streamlit no usa este archivo.
-# Los pasos para publicarla están en despliegue/WHATSAPP.md.
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1

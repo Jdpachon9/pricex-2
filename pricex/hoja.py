@@ -6,7 +6,7 @@ despertar la página vuelve a leerla. La hoja se puede abrir directo en Power BI
 
 Solo guarda datos estructurados (producto, acción, motivos, tiempos y costo), nunca el texto que escribe la persona.
 
-Se configura con dos secretos de Streamlit (los pasos están en despliegue/STREAMLIT.md):
+Se configura con dos secretos de Streamlit:
 - HOJA_DE_USO_URL: el enlace de la hoja.
 - HOJA_DE_USO_CUENTA: el contenido del archivo JSON de la cuenta de servicio de Google Cloud.
 """

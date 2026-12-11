@@ -45,7 +45,7 @@ Sin más configuración, los datos de los visitantes viven en la memoria de la a
 
 Con la hoja conectada, cada mensaje queda como una fila con las mismas columnas del CSV, y al despertar, la página la vuelve a leer. La hoja se abre directo en Power BI o en Excel. Solo guarda datos estructurados, nunca el texto que escriben las personas. Todo es gratis.
 
-1. **Crea la hoja.** En [sheets.new](https://sheets.new) crea una hoja vacía, ponle de nombre «PriceX 2.0: uso» y copia su enlace.
+1. **Crea la hoja.** En [sheets.new](https://sheets.new) crea una hoja vacía, ponle de nombre «Lili: uso» y copia su enlace.
 2. **Crea un proyecto en Google Cloud.** En [console.cloud.google.com](https://console.cloud.google.com), arriba, elige *Seleccionar proyecto → Proyecto nuevo*, ponle `pricex-2` y créalo.
 3. **Activa la API de Google Sheets.** Con ese proyecto elegido, ve a *APIs y servicios → Biblioteca*, busca «Google Sheets API» y haz clic en **Habilitar**.
 4. **Crea la cuenta de servicio.** Es un usuario robot que va a escribir en la hoja. Ve a *APIs y servicios → Credenciales → Crear credenciales → Cuenta de servicio*, ponle `pricex-hoja`, haz clic en **Crear y continuar** y luego en **Listo** (no necesita roles).

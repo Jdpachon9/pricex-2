@@ -21,7 +21,7 @@ def code(texto):
 
 
 md('''
-# PriceX 2.0: del asistente con IA al equipo de agentes
+# Lili: del asistente con IA al equipo de agentes
 
 **Cuaderno de evaluación · Catálogo simulado con la forma de la API de Mercado Libre · Proyecto de portafolio, no afiliado a Mercado Libre**
 

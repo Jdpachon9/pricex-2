@@ -1,4 +1,4 @@
-# PriceX 2.0: asistente de compras con un equipo de agentes de IA
+# Lili: asistente de compras con un equipo de agentes de IA
 
 **Proyecto de portafolio · Catálogo simulado con la forma de la API de Mercado Libre · No afiliado a Mercado Libre**
 
@@ -8,7 +8,7 @@
 
 **Pruébalo en vivo:** [pricex-2.streamlit.app](https://pricex-2.streamlit.app/). Si la página está dormida, tarda unos segundos en despertar. Sin escribir nada, la [demo](https://jdpachon9.github.io/pricex-2/demo/) muestra las respuestas grabadas caso por caso.
 
-**Cómo se hizo:** la IA escribió casi todo el código; yo planteé el problema, evalué cada entrega y decidí cada paso. La bitácora, vuelta por vuelta, y lo que seis años con PriceX y Tecompro.co le pusieron al producto están en [la página del proceso](https://jdpachon9.github.io/pricex-2/proceso/).
+**Cómo se hizo:** la IA escribió casi todo el código; yo planteé el problema, evalué cada entrega y decidí cada paso.
 
 **Estado: versiones 1 y 2 construidas y medidas en dos corridas con Gemini; página en vivo publicada**
 
@@ -220,7 +220,7 @@ Con cuatro supuestos:
 | Costo de 1.000 pedidos | $4.000 | $4.000 |
 | Pedidos que paga una sola venta | 10.000 | 10.000 |
 
-Antes de medir, estimábamos que el equipo costaría 40 % más por mensaje; medido y ajustado, cuesta lo mismo en pedidos sueltos y 9 % más en conversaciones. En cualquier caso, una venta paga miles de mensajes. **El costo de la IA no es el problema; conseguir usuarios sí.** Como aplicación aparte, PriceX tendría que pagar por cada usuario que llega. Dentro de un marketplace, los usuarios ya están ahí, y el valor está en convertir más búsquedas en compras correctas y en reducir devoluciones. Por eso tiene más sentido como producto interno que como emprendimiento.
+Antes de medir, estimábamos que el equipo costaría 40 % más por mensaje; medido y ajustado, cuesta lo mismo en pedidos sueltos y 9 % más en conversaciones. En cualquier caso, una venta paga miles de mensajes. **El costo de la IA no es el problema; conseguir usuarios sí.** Como aplicación aparte, Lili tendría que pagar por cada usuario que llega. Dentro de un marketplace, los usuarios ya están ahí, y el valor está en convertir más búsquedas en compras correctas y en reducir devoluciones. Por eso tiene más sentido como producto interno que como emprendimiento.
 
 ## 8. Cómo lo lanzaría dentro de Mercado Libre
 

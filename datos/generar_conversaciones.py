@@ -102,7 +102,7 @@ def main():
         print(f"{id_conv}: {' → '.join(t['accion'] for t in filas)}"
               + (f" · gana {final['ganador']} ({final['validas_en_catalogo']} cumplen en todo el catálogo)"
                  if final.get("ganador") else ""))
-    nota = ("Conversaciones de prueba de PriceX 2.0 (simuladas). La mejor opción esperada sale de aplicar las reglas a "
+    nota = ("Conversaciones de prueba de Lili (simuladas). La mejor opción esperada sale de aplicar las reglas a "
             "todo el catálogo simulado, como si la búsqueda fuera perfecta. El asistente nunca ve este archivo.")
     (CARPETA / "conversaciones.json").write_text(
         json.dumps({"congelado_el": catalogo.congelado_el, "nota": nota, "conversaciones": salida},

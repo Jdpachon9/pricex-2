@@ -1,4 +1,4 @@
-"""Genera los datos simulados de PriceX 2.0.
+"""Genera los datos simulados de Lili.
 
 Crea tres archivos en esta carpeta:
 
@@ -633,7 +633,7 @@ def main():
             clave[str(n)]["v2"] = CLAVE_V2[n]
 
     catalogo = {
-        "nota": "Catálogo simulado para el proyecto de portafolio PriceX 2.0. No es información real de Mercado "
+        "nota": "Catálogo simulado para el proyecto de portafolio Lili. No es información real de Mercado "
                 "Libre: precios, vendedores, calificaciones y entregas son inventados. Los campos imitan una "
                 "búsqueda en la API de Mercado Libre, simplificada; 'shipping.eta_days' y 'reviews' en la API "
                 "real salen de otras consultas.",

@@ -55,6 +55,13 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif}
   border-color:#E6D6FD}
 [data-testid="stSidebar"] .stButton button:hover{border-color:#8D1BF4;color:#8D1BF4}
 .stTabs [data-baseweb="tab"][aria-selected="true"] p{color:#8D1BF4;font-weight:600}
+.px-creador{display:flex;align-items:center;gap:16px;margin:.4rem 0 1.1rem}
+.px-creador img{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;background:#F6F0FF}
+.px-creador b{display:block;font-size:1.15rem;color:#16141F}
+.px-creador span{display:block;color:#5B5670}
+.px-enlaces a{display:inline-block;margin:.2rem .5rem .6rem 0;padding:.4rem 1rem;border:1px solid #8D1BF4;
+  border-radius:999px;color:#8D1BF4;text-decoration:none;font-weight:600}
+.px-enlaces a:hover{background:#F6F0FF}
 </style>"""
 
 def icono_de_pagina():
@@ -374,6 +381,28 @@ def mostrar_tablero():
                            mime="text/csv")
 
 
+# ---------------------------------------------------------------- el creador
+FOTO_CREADOR = "https://avatars.githubusercontent.com/u/220269138?v=4&s=200"
+
+
+def mostrar_creador():
+    st.markdown("### Quién creó a Lili")
+    html(f'<div class="px-creador"><img src="{FOTO_CREADOR}" alt="Juan David Pachón Moya">'
+         '<div><b>Juan David Pachón Moya</b><span>Creador del producto · Ingeniero industrial</span></div></div>')
+    st.markdown("Juan David es ingeniero industrial, con profundización en economía, y cursa la especialización en "
+                "Analítica de Datos. Su trabajo une el desarrollo de productos digitales, el análisis de datos y la "
+                "mejora de procesos.")
+    st.markdown("Lili es la evolución de PriceX, el comparador de precios entre grandes cadenas que cofundó en 2018. "
+                "Después cofundó Tecompro.co (2019–2024), una plataforma que llevó tiendas en línea y cobros con "
+                "código QR a micronegocios de varias ciudades del país.")
+    st.markdown("En Lili definió el problema que resuelve, su alcance, las reglas que deciden qué opciones se "
+                "recomiendan y la forma de medir la calidad de cada respuesta.")
+    html('<div class="px-enlaces">'
+         '<a href="https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/" target="_blank" rel="noopener">'
+         'LinkedIn</a><a href="https://github.com/Jdpachon9" target="_blank" rel="noopener">GitHub</a>'
+         '<a href="https://jdpachon9.github.io/pricex-tecompro/" target="_blank" rel="noopener">Trayectoria</a></div>')
+
+
 # ---------------------------------------------------------------- la página
 html(ESTILO_MARCA)
 if hasattr(st, "logo") and ICONO.exists():
@@ -410,7 +439,7 @@ with st.sidebar:
     if secreto("REPO_URL"):
         st.markdown(f"[Código y evaluación en GitHub]({secreto('REPO_URL')})")
 
-pestana_asistente, pestana_tablero = st.tabs(["Asistente", "Tablero"])
+pestana_asistente, pestana_tablero, pestana_creador = st.tabs(["Asistente", "Tablero", "Creador"])
 texto = st.chat_input("¿Qué quieres comprar hoy?", max_chars=MAX_CARACTERES)
 texto = texto or estado.pop("pendiente", None)
 
@@ -430,6 +459,9 @@ with pestana_asistente:
 
 with pestana_tablero:  # va después de atender el mensaje, para que el tablero ya lo incluya
     mostrar_tablero()
+
+with pestana_creador:
+    mostrar_creador()
 
 with st.sidebar:
     vivos = registro.eventos()

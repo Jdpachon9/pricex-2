@@ -1,6 +1,6 @@
 # Gobierno del asistente
 
-El asistente toma decisiones que afectan el bolsillo de una persona, así que cada una tiene que poder explicarse y revisarse. Aquí están los controles y cómo auditar una respuesta.
+El asistente toma decisiones que afectan las finanzas de una persona, por lo que cada una debe poder explicarse y auditarse. Aquí están los controles y cómo auditar una respuesta.
 
 ## Controles de las dos versiones
 

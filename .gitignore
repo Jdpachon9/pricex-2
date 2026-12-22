@@ -4,6 +4,3 @@ resultados_gemini.zip
 .ipynb_checkpoints/
 .env
 .streamlit/secrets.toml
-tienda/video/escenas/
-tienda/video/cuadros/
-tienda/video/musica.wav

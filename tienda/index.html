@@ -130,19 +130,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 .g.l{background:var(--fill);border-bottom-left-radius:6px}.char .g.l{background:#fff}
 .g.y{margin-left:auto;background:var(--b);color:#fff;border-bottom-right-radius:6px}
 
-/* Video y creador */
-.oscuro{background:var(--b);color:#fff;border-top:0}
-.oscuro .mut{color:#FBE3EE}
-.vid{width:min(100%,310px);margin-inline:auto}
-.vid video{display:block;width:100%;aspect-ratio:9/16;border-radius:22px;background:#fff;object-fit:cover}
-.vgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px clamp(28px,6vw,88px);align-items:center}
-@media (max-width:760px){.vgrid{grid-template-columns:minmax(0,1fr)}}
-.cif{margin:24px 0 28px;display:grid;gap:18px}
-.cif li{display:grid;grid-template-columns:minmax(0,235px) minmax(0,1fr);gap:4px 20px;align-items:baseline;border-top:1px solid rgba(255,255,255,.28);padding-top:16px}
-.cif b{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;line-height:1.1}
-.oscuro a:not(.pill){color:#fff}
-.oscuro .pill{background:#fff;color:var(--b)}.oscuro .pill:hover{background:var(--bt)}
-@media (max-width:480px){.cif li{grid-template-columns:minmax(0,1fr)}}
+/* Creador */
 .cre{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px clamp(24px,4vw,56px);align-items:center}
 .cre>img{width:100%;height:auto;max-width:200px;aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--bt)}
 .cre p+p,.txt p+p{margin-top:12px}.cre p{max-width:66ch}
@@ -205,30 +193,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 .est b{display:block;font-weight:500}.est small{display:block;font-size:13px;line-height:1.35;color:var(--mut)}
 @media (max-width:600px){.est{grid-template-columns:minmax(0,1fr);gap:0}.est li{border-top:0;border-left:6px solid var(--fill2);border-radius:0;padding:4px 0 14px 14px}.est li.h{border-color:var(--b)}}
 
-/* Negocio */
-.cal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(28px,5vw,72px);align-items:start}
-@media (max-width:860px){.cal{grid-template-columns:minmax(0,1fr)}}
-.ra{display:block;margin-top:16px}.ra>span{display:flex;justify-content:space-between;gap:10px}
-.ra input{display:block;width:100%;height:34px;accent-color:var(--b);margin:0}
-.dia{font-size:clamp(64px,10vw,116px);font-weight:700;letter-spacing:-.05em;line-height:.95;color:var(--b)}
-.barra{display:flex;height:22px;border-radius:11px;overflow:hidden;background:var(--fill2);margin:22px 0 6px}
-.barra i{height:100%}
-.ley li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.ley li:first-child{border-top:0}.ley i{width:12px;height:12px;border-radius:4px}
-.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
-.kp div{background:var(--fill);border-radius:16px;padding:14px 16px}.kp b{display:block;font-size:clamp(17px,1.6vw,20px);letter-spacing:-.02em}
-.kp span{font-size:14px;color:var(--mut);line-height:1.3;display:block}
-@media (max-width:480px){.kp{grid-template-columns:minmax(0,1fr)}.kp div{display:flex;justify-content:space-between;gap:12px;align-items:center}}
-.pal li{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) 116px;gap:6px 18px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
-.pal li:first-child{border-top:0}
-.pal .t{height:26px;border-radius:6px;background:var(--fill);overflow:hidden}.pal .t i{display:block;height:100%;background:var(--b)}
-.pal .no i{background:repeating-linear-gradient(135deg,#C9C4C6 0 8px,#DDD9DB 8px 16px)}
-.pal b{text-align:right}
-@media (max-width:700px){.pal li{grid-template-columns:minmax(0,1fr) auto}.pal .t{grid-row:2;grid-column:1/-1}}
-.hoy li{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) minmax(0,1fr);gap:6px 24px;padding:15px 0;border-top:1px solid var(--line)}
-.hoy li:first-child{border-top:0;font-weight:600}.hoy li:first-child span:last-child{color:var(--b)}
-.hoy li>b{font-weight:600}
-@media (max-width:640px){.hoy li:first-child{display:none}.hoy li{grid-template-columns:minmax(0,1fr)}.hoy span::before{content:attr(data-t) ": ";font-weight:600}.hoy span:last-child::before{color:var(--b)}}
+/* Textos */
 .txt{max-width:72ch}.txt h2{margin-top:34px;margin-bottom:8px;font-size:22px}
 .ptop{padding-block:clamp(28px,4vw,48px) 26px}.ptop .mut{margin-top:12px;max-width:62ch;font-size:18px}
 
@@ -284,7 +249,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 <p class="aviso">Tienda de demostración. Los productos son de ejemplo y ningún pedido se cobra ni se despacha.</p>
 <header class="top"><div class="w">
 <a class="logo" href="#inicio" aria-label="Lili, inicio"><svg class="m" aria-hidden="true"><use href="#marca"/></svg><svg class="p" aria-hidden="true"><use href="#palabra"/></svg></a>
-<nav class="nav" aria-label="Principal"><a href="#catalogo" data-n="catalogo">Tienda</a><a href="#funciona" data-n="funciona">Cómo funciona</a><a href="#negocio" data-n="negocio">El negocio</a><a href="#creador" data-n="creador">Creador</a><a href="#pedidos" data-n="pedidos">Mis pedidos</a></nav>
+<nav class="nav" aria-label="Principal"><a href="#catalogo" data-n="catalogo">Tienda</a><a href="#funciona" data-n="funciona">Cómo funciona</a><a href="#creador" data-n="creador">Creador</a><a href="#pedidos" data-n="pedidos">Mis pedidos</a></nav>
 <form class="busca" id="busF" role="search"><svg class="i"><use href="#i-bus"/></svg><input id="bus" type="search" placeholder="Buscar" aria-label="Buscar productos" autocomplete="off"></form>
 <button class="car" id="carB" type="button" aria-label="Abrir carrito"><svg class="i" style="width:27px;height:27px"><use href="#i-car"/></svg><b id="carN" hidden></b></button>
 </div></header>
@@ -314,13 +279,6 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 <ol class="pasos"><li><b>Cuentas el problema</b><span>No hace falta saber el nombre del producto ni la marca.</span></li><li><b>Lili recomienda con razones</b><span>Lo bueno, lo que debes saber antes y cuánto cuesta, dentro de tu presupuesto.</span></li><li><b>Confirmas los datos</b><span>Ciudad, dirección y celular. Lili los repite antes de despachar.</span></li><li><b>Recibes y pagas</b><span>Con el número de pedido, Lili te dice dónde va.</span></li></ol>
 <div class="pills" style="margin-top:26px"><button class="pill pri" type="button" data-chat="">Escribirle a Lili</button></div></div>
 <div class="char" role="img" aria-label="Ejemplo de conversación: la persona cuenta que el pelo del perro no sale del sofá, Lili recomienda el rodillo quitapelos, aclara que no sirve para ropa delgada y suma el pedido"><p class="g y">El pelo del perro no sale del sofá</p><p class="g l">Te recomiendo el rodillo quitapelos reutilizable: reemplaza los rollos de cinta. Cuesta $54.900 con envío incluido.</p><p class="g y">¿Sirve para ropa?</p><p class="g l">Ten en cuenta que funciona en telas firmes, no en ropa delgada.</p><p class="g y">Lo quiero, para Ibagué</p><p class="g l">Listo, agregué el rodillo quitapelos reutilizable. Combina bien con la aspiradora portátil para carro: el segundo producto tiene 10 % de descuento. ¿Lo sumo?</p></div>
-</div></div>
-<div class="sec oscuro" id="video"><div class="w vgrid">
-<figure class="vid"><video src="video-1min.mp4?v=2" poster="portada.jpg" controls playsinline preload="none"></video></figure>
-<div><h2>Lili en un minuto</h2><p class="mut" style="margin-top:12px;max-width:56ch;font-size:18px">Vender en línea en Colombia ya no es el reto. El reto es atender a cada persona a tiempo y despachar solo lo que se va a pagar.</p>
-<ul class="cif"><li><b class="num">239 millones</b><span>de compras en línea hubo en Colombia entre julio y septiembre de 2026, 27,4 % más que un año antes. <a href="https://impactotic.co/formatos/noticias-tic/comercio-electronico-colombia-tendencias-2027/" target="_blank" rel="noopener">CCCE</a></span></li>
-<li><b class="num">42 % a 14 %</b><span>bajan las devoluciones cuando el pedido contraentrega se confirma antes de despachar, en la operación de un vendedor colombiano. <a href="https://www.andreybusiness.com/blog/por-que-el-dropshipping-contraentrega-no-es-tan-rentable-como-piensas" target="_blank" rel="noopener">Andrey Rojas</a></span></li></ul>
-<div class="pills"><a class="pill" href="#negocio">Ver el negocio</a></div></div>
 </div></div>
 <div class="sec" style="border-top:0"><div class="w" data-creador></div></div>
 </section>
@@ -357,22 +315,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 <ol class="pasos" style="margin-top:0"><li><b>La persona llega por un anuncio o una búsqueda</b><span>Entra a la tienda o escribe por WhatsApp. La misma Lili atiende en los dos canales.</span></li><li><b>Lili entiende y recomienda</b><span>La IA interpreta el mensaje. El producto, el precio y los descuentos salen del catálogo y de reglas fijas.</span></li><li><b>Lili confirma el pedido</b><span>Verifica ciudad, dirección, celular y forma de pago. Lo que no se confirma no se despacha.</span></li><li><b>La bodega aliada empaca</b><span>Recibe la orden con la guía lista y descuenta la unidad de sus existencias.</span></li><li><b>La transportadora entrega y cobra</b><span>El comprador paga en su puerta y el dinero se liquida al negocio, ya descontado el producto y el flete.</span></li><li><b>Lili acompaña después de la venta</b><span>Informa dónde va el pedido y recibe cambios, garantías y devoluciones.</span></li></ol>
 <div class="char"><h3>Qué decide la IA y qué no</h3><p class="mut" style="margin-top:8px">Lili no puede inventar un precio, un descuento ni un tiempo de entrega. La IA solo propone qué necesita la persona, y un programa revisa esa propuesta contra el catálogo antes de responder.</p><p class="mut" style="margin-top:12px">Si la IA no está disponible, la tienda sigue vendiendo con reglas. Los números de tarjeta que alguien escriba en el chat se rechazan y no salen del navegador.</p><div class="pills" style="margin-top:18px"><button class="pill pri" type="button" data-chat="¿Me das un descuento?">Pídele un descuento</button></div></div>
 </div></div>
-<div class="sec"><div class="w"><h2>Qué hay hoy y qué se agrega con la inversión</h2>
-<ul class="hoy" style="margin-top:18px"><li><b></b><span>En este MVP</span><span>Con la inversión</span></li>
-<li><b>Catálogo</b><span data-t="Hoy">12 productos de ejemplo</span><span data-t="Después">Productos reales de bodegas aliadas, con existencias al día</span></li>
-<li><b>Lili</b><span data-t="Hoy">Vende en la página con reglas y un catálogo; su código para WhatsApp está escrito</span><span data-t="Después">IA para interpretar mensajes abiertos y número propio, verificado, en WhatsApp, Instagram y Messenger</span></li>
-<li><b>Pagos</b><span data-t="Hoy">Simulados</span><span data-t="Después">Recaudo contraentrega con transportadora, Bre‑B y PSE</span></li>
-<li><b>Despacho</b><span data-t="Hoy">Etapas simuladas</span><span data-t="Después">Guías automáticas y seguimiento con la transportadora</span></li>
-<li><b>Clientes</b><span data-t="Hoy">Visitas invitadas</span><span data-t="Después">Publicidad en Meta y TikTok, medida por pedido entregado</span></li>
-<li><b>Control</b><span data-t="Hoy">Calculadora y pedidos de la sesión</span><span data-t="Después">Tablero diario con utilidad por producto, ciudad y anuncio</span></li></ul></div></div></section>
-
-<!-- Negocio -->
-<section data-v="negocio" hidden><div class="w"><div class="ptop"><h1 tabindex="-1">Cuántos pedidos hacen rentable la tienda</h1><p class="mut">Mueve los supuestos. Son valores de referencia, no resultados: se reemplazan con los datos de la bodega aliada y de los primeros anuncios.</p></div>
-<div class="cal" style="padding-bottom:56px"><div><div aria-live="polite"><p class="dia num" id="nDia"></p><p id="nDiaT" style="font-size:19px;margin-top:8px;max-width:36ch"></p></div><div class="kp" id="nKp"></div>
-<p style="margin-top:28px;font-weight:600">A dónde va la venta de cada pedido que entra</p><div class="barra" id="nBar"></div><ul class="ley" id="nLey"></ul></div>
-<div class="char"><h3>Supuestos</h3><div id="nSup"></div><div class="pills" style="margin-top:18px"><button class="pill" type="button" id="nRes" style="background:#fff">Volver a los valores iniciales</button></div><p class="peq mut" style="margin-top:16px">Los valores de flete, recaudo, publicidad y devoluciones parten de los rangos que publica un <a href="https://www.andreybusiness.com/colombia/blog/estas-perdiendo-dinero-con-tu-negocio-de-dropshipping-contraentrega" target="_blank" rel="noopener">vendedor colombiano de contraentrega</a>. La utilidad es antes de impuesto de renta. Esta página no es una oferta de inversión.</p></div></div></div>
-<div class="sec"><div class="w"><h2>Las palancas que mueve Lili</h2><p class="mut" style="margin:10px 0 18px;max-width:66ch">Pedidos al día que se necesitan para la misma meta, si cambia un solo factor. Entre más corta la barra, mejor.</p><ul class="pal" id="nPal"></ul></div></div>
-<div class="sec"><div class="w"><div class="enc"><h2>Pedidos de esta sesión</h2><a class="lk" href="#catalogo">Hacer una compra de prueba</a></div><div id="nPed"></div></div></div></section>
+</section>
 
 <!-- Creador -->
 <section data-v="creador" hidden><div class="w"><div style="padding-block:clamp(28px,4vw,48px) 40px" data-creador></div>
@@ -382,7 +325,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 <li><b>2023</b><span><b>Superintendencia de Industria y Comercio</b>Contratista de la Red Nacional de Protección al Consumidor, con verificación en campo.</span></li>
 <li><b>2026</b><span><b>Quilate</b>Fintech en etapa de piloto para la pequeña y mediana minería. Cada venta de mineral se paga por Bre‑B y queda registrada, y ese historial le permite al minero pedir crédito. <a href="https://quilate.com.co/" target="_blank" rel="noopener">Visitar Quilate</a></span></li>
 <li><b>2026</b><span><b>Lili</b>Primero, un asistente que compara y recomienda. Ahora, la asesora de su propia tienda.</span></li></ul></div>
-<div><h2>Lo que aprendí y aplico aquí</h2><p style="margin-top:14px">PriceX me enseñó a revisar el margen antes de construir. Por eso esta tienda trae su calculadora: si un producto no deja utilidad después de publicidad, flete, devoluciones e IVA, no entra al catálogo.</p><p style="margin-top:12px">De Tecompro.co quedó otra lección: crecer sin utilidad no es un negocio. Lili mide pedidos entregados y pagados, no visitas.</p>
+<div><h2>Lo que aprendí y aplico aquí</h2><p style="margin-top:14px">PriceX me enseñó a revisar el margen antes de construir: si un producto no deja utilidad después de publicidad, flete, devoluciones e IVA, no vale la pena venderlo.</p><p style="margin-top:12px">De Tecompro.co quedó otra lección: crecer sin utilidad no es un negocio.</p>
 <figure style="margin-top:22px"><a href="https://jdpachon9.github.io/pricex-tecompro/" target="_blank" rel="noopener"><img src="entrevista.jpg" alt="Juan David Pachón en la entrevista de la Universidad Sergio Arboleda" width="960" height="540" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px"></a><figcaption class="peq mut" style="margin-top:8px">Entrevista de la Universidad Sergio Arboleda sobre Tecompro.co, 2020. Está completa en mi <a href="https://jdpachon9.github.io/pricex-tecompro/" target="_blank" rel="noopener">página de trayectoria</a>.</figcaption></figure></div></div></div></section>
 
 <!-- Políticas -->
@@ -394,7 +337,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 <div class="pills" style="margin-top:20px"><button class="pill" type="button" id="borrar">Borrar mis datos de este navegador</button></div></div></div></section>
 </main>
 
-<footer class="foot"><div class="w"><div><svg width="60" height="33" aria-hidden="true"><use href="#palabra"/></svg><p style="margin-top:12px;max-width:62ch">Lili es un proyecto de Juan David Pachón Moya en etapa de MVP. Productos, precios, existencias e imágenes son de referencia. No tiene relación con las empresas mencionadas en las fuentes.</p></div><nav aria-label="Secundaria"><a href="#politicas">Políticas y datos</a><a href="#funciona">Cómo funciona</a><a href="#creador">Creador</a><a href="https://github.com/Jdpachon9/pricex-2" target="_blank" rel="noopener">Código del proyecto</a></nav></div></footer>
+<footer class="foot"><div class="w"><div><svg width="60" height="33" aria-hidden="true"><use href="#palabra"/></svg><p style="margin-top:12px;max-width:62ch">Lili es un proyecto de Juan David Pachón Moya en etapa de MVP. Productos, precios, existencias e imágenes son de referencia.</p></div><nav aria-label="Secundaria"><a href="#politicas">Políticas y datos</a><a href="#funciona">Cómo funciona</a><a href="#creador">Creador</a><a href="https://github.com/Jdpachon9/pricex-2" target="_blank" rel="noopener">Código del proyecto</a></nav></div></footer>
 
 <button class="fab" id="fab" type="button"><svg aria-hidden="true" style="--m:#fff;--n:#9A1459"><use href="#marca"/></svg>Pregúntale a Lili</button>
 <div class="velo" id="velo" hidden></div>
@@ -410,7 +353,6 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="lili.js"></script>
-<script src="negocio.js"></script>
-<script src="tienda.js?v=3"></script>
+<script src="tienda.js?v=4"></script>
 </body>
 </html>

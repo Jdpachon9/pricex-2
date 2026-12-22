@@ -1,15 +1,14 @@
-/* La tienda: pantallas, carrito, compra, pedidos, calculadora y chat. La venta por chat la decide lili.js. */
+/* La tienda: pantallas, carrito, compra, pedidos y chat. La venta por chat la decide lili.js. */
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const {pesos, plural, ESTADOS} = Lili;
 const ic = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const mill = n => '$' + (n / 1e6).toLocaleString('es-CO', {maximumFractionDigits: n < 1e7 ? 1 : 0}) + '\u00a0millones';
 let CAT = null;
 
 /* ---------- Lo que se recuerda en este navegador ---------- */
 const LLAVE = 'lili-tienda-1';
-let D = {carrito: [], pedidos: [], sup: null};
+let D = {carrito: [], pedidos: []};
 try { D = {...D, ...JSON.parse(localStorage.getItem(LLAVE) || '{}')}; } catch (e) {}
 const guardar = () => { try { localStorage.setItem(LLAVE, JSON.stringify(D)); } catch (e) {} };
 const prod = id => CAT.productos.find(p => p.id === id);
@@ -103,7 +102,7 @@ $('pagF').onsubmit = e => {
   location.hash = 'pedidos';
   toast('Pedido de prueba confirmado');
 };
-function registrar(p) { D.pedidos.unshift(p); D.pedidos = D.pedidos.slice(0, 30); guardar(); if (vista === 'pedidos') pedidos(); if (vista === 'negocio') tablero(); }
+function registrar(p) { D.pedidos.unshift(p); D.pedidos = D.pedidos.slice(0, 30); guardar(); if (vista === 'pedidos') pedidos(); }
 
 /* ---------- Pedidos ---------- */
 const lista = p => p.items.filter(i => prod(i.id)).map(i => (i.n > 1 ? i.n + ' x ' : '') + prod(i.id).nombre).join(', ');
@@ -115,49 +114,12 @@ function pedidos() {
     : `<div class="caja" style="margin-top:8px"><h3>Aún no hay pedidos</h3><p class="mut" style="margin:6px 0 16px">Haz una compra de prueba en la tienda o pídele a Lili que la tome por ti.</p><div class="pills"><a class="pill pri" href="#catalogo">Ver catálogo</a><button class="pill" type="button" data-chat="Algo para mi mascota" style="background:#fff">Comprar con Lili</button></div></div>`;
 }
 
-/* ---------- El negocio ---------- */
-const CAMPOS = [['ticket', 'Venta promedio por pedido', 59900, 249900, 5000, pesos], ['costo', 'Costo del producto', 25, 60, 1, v => v + ' % de la venta'], ['publicidad', 'Publicidad por pedido', 8000, 40000, 1000, pesos],
-  ['confirma', 'Pedidos que se confirman', 60, 98, 1, v => v + ' %'], ['entrega', 'Despachos que se entregan y pagan', 60, 98, 1, v => v + ' %'], ['flete', 'Flete de ida', 9000, 28000, 500, pesos],
-  ['fijos', 'Costos fijos al mes', 4e6, 5e7, 1e6, mill], ['meta', 'Utilidad buscada al mes', 5e6, 1e8, 5e6, mill]];
-const PARTES = [['producto', 'Producto', '#4B4549'], ['publicidad', 'Publicidad', '#F0A21B'], ['flete', 'Flete', '#8CC5DD'], ['iva', 'IVA por pagar', '#A9A2A6'], ['recaudo', 'Recaudo', '#8FA58F'], ['devoluciones', 'Devoluciones', '#D9705A'], ['atencion', 'IA y mensajes', '#C9B7D6'], ['utilidad', 'Queda para fijos y utilidad', '#9A1459']];
-let S = {...Negocio.SUPUESTOS};
-if (D.sup) for (const k in S) if (Number.isFinite(D.sup[k])) S[k] = D.sup[k];
-function supuestos() {
-  $('nSup').innerHTML = CAMPOS.map(([k, n, a, b, p]) => `<label class="ra" for="s-${k}"><span>${n}<b class="num" id="v-${k}"></b></span><input type="range" id="s-${k}" min="${a}" max="${b}" step="${p}"></label>`).join('');
-  CAMPOS.forEach(([k]) => { $('s-' + k).value = S[k]; $('s-' + k).oninput = e => { S[k] = +e.target.value; D.sup = S; guardar(); negocio(); }; });
-}
-const alDia = r => r.alcanza ? Math.ceil(r.dia) : null;
-function negocio() {
-  CAMPOS.forEach(([k, , , , , f]) => { $('v-' + k).textContent = f(S[k]); $('s-' + k).setAttribute('aria-valuetext', f(S[k])); });
-  const r = Negocio.paraLaMeta(S), p = r.porPedido, n = alDia(r);
-  $('nDia').textContent = n == null ? 'No da' : n.toLocaleString('es-CO');
-  $('nDiaT').textContent = n == null ? 'Con estos supuestos cada pedido pierde dinero: ningún volumen alcanza la meta.' : `pedidos al día para pagar los costos fijos y dejar ${mill(S.meta)} al mes.`;
-  $('nKp').innerHTML = [[pesos(Math.max(0, p.utilidad)), 'deja cada pedido que entra'], [n == null ? '—' : mill(r.ventas), 'en ventas entregadas al mes'], [n == null ? '—' : mill(r.publicidad), 'en publicidad al mes']].map(([a, b]) => `<div><b class="num">${a}</b><span>${b}</span></div>`).join('');
-  const base = Math.max(p.venta, PARTES.reduce((a, [k]) => a + Math.max(0, p[k]), 0));
-  $('nBar').innerHTML = PARTES.map(([k, , c]) => `<i style="width:${Math.max(0, p[k]) / base * 100}%;background:${c}"></i>`).join('');
-  $('nLey').innerHTML = PARTES.map(([k, t, c]) => `<li><i style="background:${c}"></i><span>${t}</span><b class="num">${p[k] < 0 ? '−' : ''}${pesos(Math.abs(p[k]))}</b></li>`).join('');
-  const pal = [['Punto de partida', {}], ['Sin confirmar: se entrega el 70\u00a0%', {entrega: Math.min(S.entrega, 70)}], [`Venta promedio de ${pesos(S.ticket + 20000)}`, {ticket: S.ticket + 20000}], ['Publicidad 25 % más barata', {publicidad: S.publicidad * .75}], ['Entrega cinco puntos mayor', {entrega: Math.min(100, S.entrega + 5)}],
-    ['Las tres mejoras juntas', {ticket: S.ticket + 20000, publicidad: S.publicidad * .75, entrega: Math.min(100, S.entrega + 5)}]].map(([t, o]) => [t, alDia(Negocio.paraLaMeta({...S, ...o}))]);
-  const tope = Math.max(1, ...pal.map(x => Math.min(x[1] || 0, (n || 100) * 3)));
-  $('nPal').innerHTML = pal.map(([t, v]) => { const fuera = v == null || v > tope; return `<li class="${fuera ? 'no' : ''}"><span>${t}</span><div class="t"><i style="width:${fuera ? 100 : v / tope * 100}%"></i></div><b class="num">${v == null ? 'No da' : v.toLocaleString('es-CO')}</b></li>`; }).join('');
-}
-function tablero() {
-  const ps = D.pedidos.filter(p => p.items.every(i => prod(i.id)));
-  if (!ps.length) { $('nPed').innerHTML = '<div class="caja" style="margin-top:0"><p>Cuando hagas una compra de prueba, aquí verás cuánto dejaría ese pedido con los supuestos de arriba.</p></div>'; return; }
-  const deja = p => { const c = p.total * S.costo / 100; return p.total - c - S.publicidad - S.flete - S.atencion - (p.total - c) * 19 / 119 - (p.pago === 'anticipado' ? 0 : p.total * S.recaudo / 100); };
-  const tv = ps.reduce((a, p) => a + p.total, 0), td = ps.reduce((a, p) => a + deja(p), 0);
-  $('nPed').innerHTML = `<div class="kp" style="margin:0 0 18px"><div><b class="num">${ps.length}</b><span>${ps.length === 1 ? 'pedido' : 'pedidos'}, ${ps.filter(p => p.canal === 'chat').length} por el chat</span></div><div><b class="num">${pesos(tv / ps.length)}</b><span>venta promedio</span></div><div><b class="num">${td < 0 ? '−' : ''}${pesos(Math.abs(td))}</b><span>dejarían si todos se entregan</span></div></div>
-<ul class="ley">${ps.map(p => `<li style="grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(p.codigo)}</b> <span class="mut">${esc(lista(p))}, ${pesos(p.total)}</span></span><b class="num">${deja(p) < 0 ? '−' : ''}${pesos(Math.abs(deja(p)))}</b></li>`).join('')}</ul>`;
-}
-$('nRes').onclick = () => { S = {...Negocio.SUPUESTOS}; D.sup = null; guardar(); supuestos(); negocio(); tablero(); };
-$('nSup').addEventListener('change', tablero);
-
 /* ---------- Creador ---------- */
 document.querySelectorAll('[data-creador]').forEach((c, i) => {
   c.innerHTML = `<div class="cre"><img src="juan-david-perfil.jpg?v=2" alt="Juan David Pachón Moya" width="800" height="800"><div><${i ? 'h1 tabindex="-1"' : 'h2'} >Juan David Pachón Moya, creador de Lili</${i ? 'h1' : 'h2'}><p style="margin-top:14px;font-size:18px">Soy ingeniero industrial y trabajo en producto digital, datos y procesos. Desde 2018 construyo productos para el comercio colombiano: primero PriceX, después Tecompro.co y ahora Lili. También lidero <a href="https://quilate.com.co/" target="_blank" rel="noopener">Quilate</a>, una fintech para la pequeña y mediana minería.</p><p>En 2023 trabajé en la Red Nacional de Protección al Consumidor de la Superintendencia de Industria y Comercio. De ahí viene que esta tienda explique lo bueno y lo malo de cada producto antes de venderlo.</p>
 <div class="pills" style="margin-top:20px">${i ? '' : '<a class="pill pri" href="#creador">Ver mi trayectoria</a>'}<a class="pill" href="https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/" target="_blank" rel="noopener">LinkedIn</a><a class="pill" href="https://github.com/Jdpachon9" target="_blank" rel="noopener">GitHub</a></div></div></div>`;
 });
-$('borrar').onclick = () => { D = {carrito: [], pedidos: [], sup: null}; guardar(); S = {...Negocio.SUPUESTOS}; carrito(); reiniciar(); toast('Datos borrados de este navegador'); };
+$('borrar').onclick = () => { D = {carrito: [], pedidos: []}; guardar(); carrito(); reiniciar(); toast('Datos borrados de este navegador'); };
 
 /* ---------- Paneles laterales ---------- */
 let abierto = null, volverA = null;
@@ -250,8 +212,8 @@ document.addEventListener('click', e => {
 /* ---------- Navegación ---------- */
 let vista = 'inicio';
 function mostrar() {
-  const h = decodeURIComponent(location.hash.slice(1)), sec = {video: 'inicio'};
-  let v = sec[h] || h || 'inicio', p = null;
+  const h = decodeURIComponent(location.hash.slice(1));
+  let v = h || 'inicio', p = null;
   if (h.startsWith('p-')) { p = prod(h.slice(2)); v = p ? 'producto' : 'catalogo'; }
   if (h.startsWith('cat-')) { filtro = CAT.categorias[h.slice(4)] ? h.slice(4) : ''; v = 'catalogo'; } else filtro = '';
   if (!document.querySelector(`[data-v="${v}"]`)) v = 'inicio';
@@ -260,15 +222,12 @@ function mostrar() {
   const antes = vista; vista = v;
   document.querySelectorAll('[data-v]').forEach(s => { s.hidden = s.dataset.v !== v; });
   document.querySelectorAll('.nav a').forEach(a => { if (a.dataset.n === v || (v === 'producto' && a.dataset.n === 'catalogo')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  if (v !== 'inicio') { const pv = document.querySelector('video'); if (pv) pv.pause(); }
   if (v === 'catalogo') catalogo();
   if (v === 'producto') producto(p);
   if (v === 'pagar') resumenPago();
   if (v === 'pedidos') pedidos();
-  if (v === 'negocio') { supuestos(); negocio(); tablero(); }
   document.title = (p ? p.nombre + ' · ' : '') + 'Lili, tienda con asesora';
   cerrar();
-  if (h === 'video') return $('video').scrollIntoView();
   scrollTo(0, 0);
   if (antes !== v) { const t = document.querySelector(`[data-v="${v}"] h1`); if (t) { t.style.outline = 'none'; t.focus({preventScroll: true}); } }
 }

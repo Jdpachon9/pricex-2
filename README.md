@@ -32,15 +32,13 @@ Cada pedido cuesta cerca de $4. Con una comisión de afiliado supuesta del 4 % s
 
 ## La tienda
 
-El siguiente paso de Lili es dejar de comparar para otros y vender en su propia tienda, con despacho desde bodegas aliadas y pago contraentrega. El MVP está en [`tienda/`](tienda/) y se puede recorrer completo: catálogo, carrito, compra, seguimiento de pedidos, calculadora del negocio y un [video de un minuto](tienda/video-1min.mp4). Los productos y los pedidos son de prueba.
+El siguiente paso de Lili es dejar de comparar para otros y vender en su propia tienda, con despacho desde bodegas aliadas y pago contraentrega. El MVP está en [`tienda/`](tienda/) y se puede recorrer completo: catálogo, carrito, compra y seguimiento de pedidos. Los productos y los pedidos son de prueba.
 
 Lili atiende con el mismo archivo, [`tienda/lili.js`](tienda/lili.js), en la página y en WhatsApp. Se mantiene la regla del proyecto: la IA interpreta el mensaje y un programa decide. El precio, los descuentos y los plazos salen del catálogo, y lo que propone la IA se revisa antes de responder. En la página publicada, Lili atiende solo con reglas; la interpretación con IA se conecta en el servidor.
 
-Cada pedido debe dejar utilidad después de producto, publicidad, flete, devoluciones, IVA y recaudo. Ese cálculo está en [`tienda/negocio.js`](tienda/negocio.js), con los supuestos a la vista.
-
 ## Próximos pasos
 
-Conectar el catálogo de una bodega aliada, habilitar el número propio de WhatsApp y vender los primeros pedidos reales para reemplazar los supuestos por datos.
+Conectar un catálogo con existencias reales y habilitar el número propio de WhatsApp.
 
 ## Ejecución
 

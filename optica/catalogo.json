@@ -1,0 +1,81 @@
+{
+  "nota": "Catálogo de ejemplo: marcos, precios, existencias y horarios simulados. La lista real de la óptica entra por el panel de inventario, con un archivo CSV.",
+  "optica": {
+    "nombre": "la óptica",
+    "ciudad": "Bello, Antioquia",
+    "direccion": ""
+  },
+  "reglas": {
+    "horas_apartado": 48,
+    "retracto_dias": 5
+  },
+  "examen": {
+    "nota": "Horario y valor de ejemplo",
+    "precio": 45000,
+    "se_abona": true,
+    "minutos": 30,
+    "dias": {
+      "1": [
+        "09:00",
+        "18:00"
+      ],
+      "2": [
+        "09:00",
+        "18:00"
+      ],
+      "3": [
+        "09:00",
+        "18:00"
+      ],
+      "4": [
+        "09:00",
+        "18:00"
+      ],
+      "5": [
+        "09:00",
+        "18:00"
+      ],
+      "6": [
+        "09:00",
+        "14:00"
+      ]
+    },
+    "almuerzo": [
+      "12:30",
+      "14:00"
+    ]
+  },
+  "formas": {
+    "redondo": "Redondos",
+    "ovalado": "Ovalados",
+    "rectangular": "Rectangulares",
+    "cuadrado": "Cuadrados",
+    "hexagonal": "Hexagonales",
+    "aviador": "Aviador",
+    "ojo de gato": "Ojo de gato",
+    "mariposa": "Mariposa",
+    "ceja": "Ceja"
+  },
+  "productos": [
+    {"id": "cocora", "codigo": "LO-01", "nombre": "Cocora", "forma": "redondo", "material": "acetato", "color": "carey", "medidas": [48, 21, 145], "peso": 27, "talla": "pequeña", "precio": 569000, "minimo": 2, "inicial": 5, "estilo": "clasico", "usos": ["diario", "oficina"], "corto": "Redondo de acetato carey, clásico y cálido.", "bueno": "el carey combina con casi cualquier tono de piel y cabello", "ojo": "al ser redondo, alarga poco una cara que ya es redonda", "datos": {"Material": "Acetato", "Color": "Carey", "Medidas": "48-21-145 mm", "Peso": "27 g, sin lentes"}},
+    {"id": "barichara", "codigo": "LO-02", "nombre": "Barichara", "forma": "rectangular", "material": "acetato", "color": "negro", "medidas": [54, 18, 145], "peso": 29, "talla": "grande", "precio": 539000, "minimo": 2, "inicial": 6, "estilo": "sobrio", "usos": ["oficina", "computador"], "corto": "Rectangular negro, sobrio y firme.", "bueno": "da estructura al rostro y se ve formal", "ojo": "el negro marca mucho si tus facciones son muy suaves", "datos": {"Material": "Acetato", "Color": "Negro", "Medidas": "54-18-145 mm", "Peso": "29 g, sin lentes"}},
+    {"id": "chicamocha", "codigo": "LO-03", "nombre": "Chicamocha", "forma": "aviador", "material": "titanio", "color": "dorado", "medidas": [57, 15, 145], "peso": 17, "talla": "grande", "precio": 739000, "minimo": 1, "inicial": 3, "estilo": "clasico", "usos": ["diario", "salir"], "corto": "Aviador de titanio dorado, muy liviano.", "bueno": "pesa 17 gramos y el titanio rara vez irrita la piel", "ojo": "el aro es grande y con fórmulas altas el lente se nota más grueso", "datos": {"Material": "Titanio", "Color": "Dorado", "Medidas": "57-15-145 mm", "Peso": "17 g, sin lentes"}, "puntas": "carey oscuro"},
+    {"id": "tayrona", "codigo": "LO-04", "nombre": "Tayrona", "forma": "ojo de gato", "material": "acetato", "color": "vino", "medidas": [53, 17, 140], "peso": 26, "talla": "mediana", "precio": 689000, "minimo": 2, "inicial": 5, "estilo": "llamativo", "usos": ["diario", "salir"], "corto": "Ojo de gato en color vino.", "bueno": "levanta la mirada y da color sin ser estridente", "ojo": "la punta alta sobresale en caras muy angostas", "datos": {"Material": "Acetato", "Color": "Vino", "Medidas": "53-17-140 mm", "Peso": "26 g, sin lentes"}},
+    {"id": "sumapaz", "codigo": "LO-05", "nombre": "Sumapaz", "forma": "cuadrado", "material": "acetato", "color": "verde botella", "medidas": [52, 20, 145], "peso": 28, "talla": "mediana", "precio": 585000, "minimo": 1, "inicial": 4, "estilo": "moderno", "usos": ["diario", "salir"], "corto": "Cuadrado de acetato verde translúcido.", "bueno": "es distinto sin dejar de ser fácil de combinar", "ojo": "el color cambia un poco según la luz", "datos": {"Material": "Acetato", "Color": "Verde botella translúcido", "Medidas": "52-20-145 mm", "Peso": "28 g, sin lentes"}},
+    {"id": "guatape", "codigo": "LO-06", "nombre": "Guatapé", "forma": "hexagonal", "material": "metal", "color": "dorado", "medidas": [51, 20, 145], "peso": 19, "talla": "mediana", "precio": 689000, "minimo": 1, "inicial": 4, "estilo": "moderno", "usos": ["diario", "salir"], "corto": "Hexagonal de metal dorado, aro delgado.", "bueno": "tiene ángulos suaves que favorecen caras redondas", "ojo": "el aro es delgado y conviene quitárselo con las dos manos", "datos": {"Material": "Metal", "Color": "Dorado", "Medidas": "51-20-145 mm", "Peso": "19 g, sin lentes"}, "puntas": "negro"},
+    {"id": "leyva", "codigo": "LO-07", "nombre": "Villa de Leyva", "forma": "redondo", "material": "metal", "color": "plata", "medidas": [49, 21, 145], "peso": 18, "talla": "pequeña", "precio": 809000, "minimo": 1, "inicial": 4, "estilo": "clasico", "usos": ["diario", "oficina"], "corto": "Redondo de metal plateado, discreto.", "bueno": "casi no se siente puesto y deja ver el rostro", "ojo": "con fórmulas muy altas el borde del lente queda a la vista", "datos": {"Material": "Metal", "Color": "Plata", "Medidas": "49-21-145 mm", "Peso": "18 g, sin lentes"}, "puntas": "grafito"},
+    {"id": "nevado", "codigo": "LO-08", "nombre": "Nevado", "forma": "rectangular", "material": "al aire", "color": "plata", "medidas": [54, 17, 140], "peso": 13, "talla": "mediana", "precio": 689000, "minimo": 1, "inicial": 3, "estilo": "sobrio", "usos": ["oficina"], "corto": "Al aire, sin aro alrededor del lente.", "bueno": "es el más liviano y el que menos se nota", "ojo": "necesita un lente resistente, y no se recomienda para deporte", "datos": {"Material": "Al aire, titanio", "Color": "Plata", "Medidas": "54-17-140 mm", "Peso": "13 g, sin lentes"}, "puntas": "grafito"},
+    {"id": "macondo", "codigo": "LO-09", "nombre": "Macondo", "forma": "mariposa", "material": "acetato", "color": "carey oscuro", "medidas": [55, 16, 140], "peso": 31, "talla": "grande", "precio": 659000, "minimo": 1, "inicial": 4, "estilo": "llamativo", "usos": ["salir"], "corto": "Mariposa grande de acetato carey oscuro.", "bueno": "cubre bien el ojo y tiene mucha presencia", "ojo": "es grande: en caras pequeñas puede tocar los pómulos", "datos": {"Material": "Acetato", "Color": "Carey oscuro", "Medidas": "55-16-140 mm", "Peso": "31 g, sin lentes"}},
+    {"id": "paramo", "codigo": "LO-10", "nombre": "Páramo", "forma": "cuadrado", "material": "acetato", "color": "gris humo", "medidas": [53, 19, 145], "peso": 28, "talla": "mediana", "precio": 565000, "minimo": 2, "inicial": 5, "estilo": "moderno", "usos": ["computador", "oficina"], "corto": "Cuadrado de acetato gris translúcido.", "bueno": "suaviza el rostro y combina con ropa clara u oscura", "ojo": "el acetato claro muestra más el uso y pide limpieza frecuente", "datos": {"Material": "Acetato", "Color": "Gris humo translúcido", "Medidas": "53-19-145 mm", "Peso": "28 g, sin lentes"}},
+    {"id": "monserrate", "codigo": "LO-11", "nombre": "Monserrate", "forma": "ceja", "material": "combinado", "color": "negro", "medidas": [51, 21, 145], "peso": 25, "talla": "mediana", "precio": 859000, "minimo": 1, "inicial": 3, "estilo": "clasico", "usos": ["oficina", "salir"], "corto": "Ceja negra de acetato y aro dorado.", "bueno": "enmarca la mirada y se ve formal", "ojo": "la parte de arriba pesa más; pide que te ajusten las plaquetas", "datos": {"Material": "Acetato y metal", "Color": "Negro", "Medidas": "51-21-145 mm", "Peso": "25 g, sin lentes"}, "metal": "dorado"},
+    {"id": "cristales", "codigo": "LO-12", "nombre": "Caño Cristales", "forma": "ovalado", "material": "acetato", "color": "rosa cuarzo", "medidas": [50, 20, 140], "peso": 24, "talla": "mediana", "precio": 275000, "minimo": 2, "inicial": 6, "estilo": "moderno", "usos": ["diario"], "corto": "Ovalado de acetato rosa translúcido.", "bueno": "es suave, liviano y cómodo para todo el día", "ojo": "el tono claro resalta poco en pieles muy claras", "datos": {"Material": "Acetato", "Color": "Rosa translúcido", "Medidas": "50-20-140 mm", "Peso": "24 g, sin lentes"}},
+    {"id": "amacayacu", "codigo": "LO-13", "nombre": "Amacayacu", "forma": "rectangular", "material": "flexible", "color": "azul", "medidas": [55, 17, 140], "peso": 16, "talla": "mediana", "precio": 729000, "minimo": 2, "inicial": 5, "estilo": "deportivo", "usos": ["deporte", "diario"], "corto": "Flexible y liviano, para moverse.", "bueno": "se dobla sin partirse y no se resbala con facilidad", "ojo": "no reemplaza unas gafas de protección para deportes de contacto", "datos": {"Material": "Plástico flexible TR90", "Color": "Azul", "Medidas": "55-17-140 mm", "Peso": "16 g, sin lentes"}},
+    {"id": "tatacoa", "codigo": "LO-14", "nombre": "Tatacoa", "forma": "cuadrado", "material": "acetato", "color": "miel", "medidas": [52, 20, 145], "peso": 28, "talla": "mediana", "precio": 485000, "minimo": 2, "inicial": 5, "estilo": "calido", "usos": ["diario", "salir"], "corto": "Cuadrado de acetato miel translúcido.", "bueno": "ilumina la cara y combina con tonos tierra", "ojo": "contrasta poco con pieles de tono dorado", "datos": {"Material": "Acetato", "Color": "Miel translúcido", "Medidas": "52-20-145 mm", "Peso": "28 g, sin lentes"}},
+    {"id": "gorgona", "codigo": "LO-15", "nombre": "Gorgona", "forma": "ojo de gato", "material": "metal", "color": "dorado", "medidas": [54, 17, 140], "peso": 18, "talla": "mediana", "precio": 389000, "minimo": 1, "inicial": 4, "estilo": "llamativo", "usos": ["oficina", "salir"], "corto": "Ojo de gato de metal dorado.", "bueno": "tiene la forma elegante del ojo de gato sin el peso del acetato", "ojo": "el aro delgado deja ver el grosor de una fórmula alta", "datos": {"Material": "Metal", "Color": "Dorado", "Medidas": "54-17-140 mm", "Peso": "18 g, sin lentes"}, "puntas": "carey oscuro"},
+    {"id": "cartagena", "codigo": "LO-16", "nombre": "Cartagena", "forma": "cuadrado", "material": "acetato", "color": "negro", "medidas": [56, 17, 145], "peso": 34, "talla": "grande", "precio": 915000, "minimo": 1, "inicial": 4, "estilo": "llamativo", "usos": ["salir"], "corto": "Cuadrado grande de acetato grueso.", "bueno": "tiene carácter y equilibra rostros largos", "ojo": "pesa 34 gramos, el más pesado de la colección", "datos": {"Material": "Acetato", "Color": "Negro", "Medidas": "56-17-145 mm", "Peso": "34 g, sin lentes"}, "grueso": 4.8},
+    {"id": "salento", "codigo": "LO-17", "nombre": "Salento", "forma": "ovalado", "material": "metal", "color": "oro rosa", "medidas": [51, 20, 140], "peso": 17, "talla": "mediana", "precio": 209000, "minimo": 1, "inicial": 4, "estilo": "clasico", "usos": ["diario", "oficina"], "corto": "Ovalado de metal oro rosa.", "bueno": "es delicado y liviano para usar todo el día", "ojo": "marca poco el rostro si buscas algo con presencia", "datos": {"Material": "Metal", "Color": "Oro rosa", "Medidas": "51-20-140 mm", "Peso": "17 g, sin lentes"}, "puntas": "carey"},
+    {"id": "mompox", "codigo": "LO-18", "nombre": "Mompox", "forma": "redondo", "material": "acetato", "color": "azul noche", "medidas": [47, 22, 145], "peso": 26, "talla": "pequeña", "precio": 459000, "minimo": 1, "inicial": 4, "estilo": "clasico", "usos": ["computador", "oficina"], "corto": "Redondo pequeño de acetato azul noche.", "bueno": "su aro pequeño ayuda a que una fórmula alta se vea más delgada", "ojo": "queda chico en caras anchas", "datos": {"Material": "Acetato", "Color": "Azul noche", "Medidas": "47-22-145 mm", "Peso": "26 g, sin lentes"}},
+    {"id": "malpelo", "codigo": "LO-19", "nombre": "Malpelo", "forma": "aviador", "material": "titanio", "color": "grafito", "medidas": [58, 15, 145], "peso": 18, "talla": "grande", "precio": 859000, "minimo": 1, "inicial": 3, "estilo": "sobrio", "usos": ["diario", "salir"], "corto": "Aviador de titanio gris oscuro.", "bueno": "es resistente, liviano y no se oxida con el sudor", "ojo": "es ancho: queda grande en caras angostas", "datos": {"Material": "Titanio", "Color": "Gris oscuro", "Medidas": "58-15-145 mm", "Peso": "18 g, sin lentes"}, "puntas": "negro"},
+    {"id": "pisba", "codigo": "LO-20", "nombre": "Pisba", "forma": "hexagonal", "material": "acetato", "color": "cristal", "medidas": [50, 21, 145], "peso": 26, "talla": "mediana", "precio": 859000, "minimo": 1, "inicial": 3, "estilo": "moderno", "usos": ["computador", "diario"], "corto": "Hexagonal de acetato transparente.", "bueno": "va con todo y no compite con la ropa", "ojo": "el transparente se opaca si no se limpia con agua y jabón suave", "datos": {"Material": "Acetato", "Color": "Transparente", "Medidas": "50-21-145 mm", "Peso": "26 g, sin lentes"}}
+  ]
+}

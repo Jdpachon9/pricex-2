@@ -6,7 +6,7 @@ Funciona sobre un catálogo simulado que replica la estructura de la API de Merc
 
 - [Probar el asistente](https://pricex-2.streamlit.app/) (si la aplicación está inactiva, tarda unos segundos en cargar)
 - [Ver respuestas grabadas](https://jdpachon9.github.io/pricex-2/demo/)
-- [Visitar la tienda de Lili](https://jdpachon9.github.io/pricex-2/tienda/), el MVP de la siguiente etapa
+- [Visitar la óptica de Lili](https://jdpachon9.github.io/pricex-2/optica/), la etapa actual
 
 ## El problema
 
@@ -30,15 +30,21 @@ Estos resultados corresponden a la segunda ejecución. En la primera, el equipo 
 
 Cada pedido cuesta cerca de $4. Con una comisión de afiliado supuesta del 4 % sobre una compra de $1.000.000, una sola venta cubre unos 10.000 pedidos. El reto no es el costo de la IA sino la adquisición de usuarios; por eso considero que el producto tiene más sentido integrado a un *marketplace* que como aplicación independiente.
 
-## La tienda
+## La óptica
 
-El siguiente paso de Lili es dejar de comparar para otros y vender en su propia tienda, con despacho desde bodegas aliadas y pago contraentrega. El MVP está en [`tienda/`](tienda/) y se puede recorrer completo: catálogo, carrito, compra y seguimiento de pedidos. Los productos y los pedidos son de prueba.
+La etapa actual del proyecto lleva a Lili a un negocio concreto: una óptica. Recomienda marcos, permite probarlos sobre una foto, agenda el examen de la vista y aparta el marco elegido durante 48 horas. La [página](https://jdpachon9.github.io/pricex-2/optica/) se puede recorrer completa. La óptica, los marcos y los precios son de ejemplo, y las imágenes son modelos 3D propios.
 
-Lili atiende con el mismo archivo, [`tienda/lili.js`](tienda/lili.js), en la página y en WhatsApp. Se mantiene la regla del proyecto: la IA interpreta el mensaje y un programa decide. El precio, los descuentos y los plazos salen del catálogo, y lo que propone la IA se revisa antes de responder. En la página publicada, Lili atiende solo con reglas; la interpretación con IA se conecta en el servidor.
+- **Un solo programa para todos los canales.** [`optica/lili.js`](optica/lili.js) atiende en la página y en el servidor que recibe WhatsApp, Instagram y Messenger ([`canales/optica.py`](canales/optica.py)). Las conversaciones comparten inventario y agenda.
+- **Un inventario que se puede auditar.** Las existencias son la suma de sus movimientos: cada entrada, venta o apartado deja registro. El dueño lo actualiza desde el chat («vendí un Cocora») y un conteo diario de cinco marcos detecta diferencias.
+- **La IA interpreta y un programa decide.** Los precios, las existencias y los horarios salen de los datos, y lo que propone la IA se revisa antes de responder.
+
+En la prueba de concurrencia, 30 personas piden al mismo tiempo el último marco por los tres canales: una lo aparta y las otras 29 reciben una alternativa. El servidor se ha probado con mensajes simulados y aún no está conectado a cuentas reales de Meta.
+
+La etapa anterior, una tienda con pago contraentrega, se conserva en la etiqueta [`tienda-contraentrega`](https://github.com/Jdpachon9/pricex-2/tree/tienda-contraentrega).
 
 ## Próximos pasos
 
-Conectar un catálogo con existencias reales y habilitar el número propio de WhatsApp.
+Conectar las cuentas de WhatsApp, Instagram y Messenger de una óptica real y cargar su inventario.
 
 ## Ejecución
 
@@ -51,14 +57,14 @@ python3 -m unittest discover -s pruebas
 python3 scripts/correr_sin_ia.py
 ```
 
-La tienda se abre con un servidor local y sus pruebas corren con Node:
+La óptica se abre con un servidor local y sus pruebas corren con Node:
 
 ```bash
-python3 -m http.server 8000   # http://localhost:8000/tienda/
-node tienda/prueba_lili.js
+python3 -m http.server 8000   # http://localhost:8000/optica/
+node optica/prueba_optica.js
 ```
 
-En WhatsApp, la variable `LILI_MODO=tienda` cambia el comparador por la asesora de ventas.
+El servidor de los tres canales se inicia con `python3 -m canales.optica`; las variables que necesita están descritas al comienzo del archivo.
 
 Con IA: se sube la carpeta a Google Drive, se abre `agente/pricex2_agente.ipynb` en Colab, se guarda la clave como `GEMINI_API_KEY` y se ejecuta el cuaderno completo.
 

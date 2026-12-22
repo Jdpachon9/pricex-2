@@ -1,6 +1,6 @@
 # Política de privacidad de Lili
 
-*Última actualización: 30 de noviembre de 2026*
+*Última actualización: 21 de diciembre de 2026*
 
 Lili es una asistente de compras de prueba. Recomienda productos de un catálogo de ejemplo por WhatsApp y en la página [pricex-2.streamlit.app](https://pricex-2.streamlit.app). No vende, no cobra, no hace pagos y no está afiliada a Mercado Libre ni a ninguna tienda. Es un proyecto de portafolio sin fines comerciales. En WhatsApp funciona con el número de prueba de Meta, que solo atiende a un máximo de cinco personas invitadas.
 
@@ -22,6 +22,13 @@ Lili no pide datos personales ni los necesita para buscar un producto. Si escrib
 ## Qué se guarda
 
 Solo un registro de uso, sin textos, sin números de teléfono y sin nombres: qué tipo de producto se pidió, la marca y el presupuesto si los dijiste, cuántas opciones se revisaron, si respondió con IA, tiempos y costos. Cada conversación queda con un código al azar. El registro está en una hoja privada de Google Sheets y sirve para medir cómo funciona la asistente.
+
+## La tienda de demostración
+
+La [tienda](tienda/) y el modo de ventas de WhatsApp toman pedidos de prueba, que piden nombre, ciudad, dirección y celular. No hace falta que sean reales.
+
+- En la página, esos datos quedan solo en tu navegador y se borran desde «Políticas y datos».
+- En WhatsApp, quedan en la memoria del servidor hasta que se reinicia. No se guardan en ninguna base de datos ni en la hoja de uso, y no se envían al modelo de IA.
 
 ## Con quién se comparte
 

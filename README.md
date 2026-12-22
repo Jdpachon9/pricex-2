@@ -6,6 +6,7 @@ Funciona sobre un catálogo simulado que replica la estructura de la API de Merc
 
 - [Probar el asistente](https://pricex-2.streamlit.app/) (si la aplicación está inactiva, tarda unos segundos en cargar)
 - [Ver respuestas grabadas](https://jdpachon9.github.io/pricex-2/demo/)
+- [Visitar la tienda de Lili](https://jdpachon9.github.io/pricex-2/tienda/), el MVP de la siguiente etapa
 
 ## El problema
 
@@ -29,9 +30,17 @@ Estos resultados corresponden a la segunda ejecución. En la primera, el equipo 
 
 Cada pedido cuesta cerca de $4. Con una comisión de afiliado supuesta del 4 % sobre una compra de $1.000.000, una sola venta cubre unos 10.000 pedidos. El reto no es el costo de la IA sino la adquisición de usuarios; por eso considero que el producto tiene más sentido integrado a un *marketplace* que como aplicación independiente.
 
+## La tienda
+
+El siguiente paso de Lili es dejar de comparar para otros y vender en su propia tienda, con despacho desde bodegas aliadas y pago contraentrega. El MVP está en [`tienda/`](tienda/) y se puede recorrer completo: catálogo, carrito, compra, seguimiento de pedidos, calculadora del negocio y un [video de un minuto](tienda/video-1min.mp4). Los productos y los pedidos son de prueba.
+
+Lili atiende con el mismo archivo, [`tienda/lili.js`](tienda/lili.js), en la página y en WhatsApp. Se mantiene la regla del proyecto: la IA interpreta el mensaje y un programa decide. El precio, los descuentos y los plazos salen del catálogo, y lo que propone la IA se revisa antes de responder. En la página publicada, Lili atiende solo con reglas; la interpretación con IA se conecta en el servidor.
+
+Cada pedido debe dejar utilidad después de producto, publicidad, flete, devoluciones, IVA y recaudo. Ese cálculo está en [`tienda/negocio.js`](tienda/negocio.js), con los supuestos a la vista.
+
 ## Próximos pasos
 
-Conectar el asistente al catálogo real y evaluarlo con pedidos de usuarios reales.
+Conectar el catálogo de una bodega aliada, habilitar el número propio de WhatsApp y vender los primeros pedidos reales para reemplazar los supuestos por datos.
 
 ## Ejecución
 
@@ -43,6 +52,15 @@ python3 datos/generar_conversaciones.py
 python3 -m unittest discover -s pruebas
 python3 scripts/correr_sin_ia.py
 ```
+
+La tienda se abre con un servidor local y sus pruebas corren con Node:
+
+```bash
+python3 -m http.server 8000   # http://localhost:8000/tienda/
+node tienda/prueba_lili.js
+```
+
+En WhatsApp, la variable `LILI_MODO=tienda` cambia el comparador por la asesora de ventas.
 
 Con IA: se sube la carpeta a Google Drive, se abre `agente/pricex2_agente.ipynb` en Colab, se guarda la clave como `GEMINI_API_KEY` y se ejecuta el cuaderno completo.
 

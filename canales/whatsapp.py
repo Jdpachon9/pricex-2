@@ -15,6 +15,7 @@ Variables de entorno (en Cloud Run)
 - HOJA_DE_USO_URL y HOJA_DE_USO_CUENTA (opcionales): la hoja de uso, la misma de la página.
 - MAX_MENSAJES_DIA (opcional): mensajes con IA al día entre todas las personas; después sigue sin IA.
 - LILI_ENLACES=1 (opcional): manda el enlace de cada opción. Va apagado mientras el catálogo sea simulado.
+- LILI_MODO=tienda (opcional): atiende como asesora de la tienda (canales/tienda.py), en vez de comparar productos.
 
 Uso local: python3 -m canales.whatsapp
 """
@@ -394,11 +395,15 @@ def main():
             registro = conectar(os.environ["HOJA_DE_USO_URL"], os.environ["HOJA_DE_USO_CUENTA"])
         except Exception as error:
             print(f"No se pudo abrir la hoja de uso: {type(error).__name__}")
-    lili = Lili(CatalogoSimulado(RAIZ / "datos" / "catalogo_simulado.json"), llamar,
-                enviar=lambda telefono, texto: enviar_por_whatsapp(telefono, texto, token, phone_id),
-                leer=lambda id_mensaje: marcar_leido(id_mensaje, token, phone_id),
-                registro=registro, sal=os.environ.get("LILI_SAL"), con_enlaces=os.environ.get("LILI_ENLACES") == "1",
-                max_ia_al_dia=int(os.environ.get("MAX_MENSAJES_DIA") or MAX_MENSAJES_IA_AL_DIA))
+    atencion = Lili
+    if os.environ.get("LILI_MODO") == "tienda":
+        from canales.tienda import LiliTienda
+        atencion = LiliTienda
+    lili = atencion(CatalogoSimulado(RAIZ / "datos" / "catalogo_simulado.json"), llamar,
+                    enviar=lambda telefono, texto: enviar_por_whatsapp(telefono, texto, token, phone_id),
+                    leer=lambda id_mensaje: marcar_leido(id_mensaje, token, phone_id),
+                    registro=registro, sal=os.environ.get("LILI_SAL"), con_enlaces=os.environ.get("LILI_ENLACES") == "1",
+                    max_ia_al_dia=int(os.environ.get("MAX_MENSAJES_DIA") or MAX_MENSAJES_IA_AL_DIA))
     puerto = int(os.environ.get("PORT") or 8080)
     print(f"Lili escucha en el puerto {puerto} ({'con IA' if llamar else 'sin IA'}"
           f"{', con hoja de uso' if registro else ''}).")

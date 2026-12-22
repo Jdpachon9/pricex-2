@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Lili en un minuto</title>
+<style>
+/* Video pitch de 60 segundos, 1080 x 1920. pintar(t) dibuja el cuadro del segundo t; render.py los une. */
+:root{--b:#9A1459;--b2:#7C0E46;--bt:#FAEAF2;--ac:#F0A21B;--ink:#1A1A1A;--mut:#5E5E5E;--fill:#F4F2F3}
+*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fff;color:var(--ink);font:46px/1.3 Inter,"Helvetica Neue",Arial,sans-serif}
+.e{position:absolute;inset:0;overflow:hidden;display:none;background:#fff}.e.f{background:var(--b);color:#fff}
+.e>*{position:absolute;left:90px;right:90px}
+h1{margin:0;font-size:92px;line-height:1.06;letter-spacing:-.03em;font-weight:700}
+p{margin:0}.s{font-size:50px;line-height:1.3;color:var(--mut)}.f .s{color:#FBE3EE}
+.fu{font-size:28px;color:var(--mut);top:1780px}.f .fu{color:#F1C5DA}
+.g{width:fit-content;max-width:780px;padding:30px 40px;border-radius:50px;font-size:46px;line-height:1.32}
+.g.y{margin-left:auto;background:var(--b);color:#fff;border-bottom-right-radius:14px}.g.l{background:var(--fill);border-bottom-left-radius:14px}
+.f .g.y{background:#fff;color:var(--ink)}
+.num{font-variant-numeric:tabular-nums}
+.gr{display:grid;grid-template-columns:repeat(10,1fr);gap:14px;right:90px}.gr i{aspect-ratio:1;border-radius:14px;background:var(--b)}
+.card{display:grid;grid-template-columns:250px 1fr;gap:34px;align-items:center;border:3px solid #E7E3E5;border-radius:46px;padding:18px 36px 18px 18px;background:#fff;width:800px}
+.card img{width:250px;height:250px;border-radius:32px;background:var(--fill)}.card b{display:block;font-size:44px;line-height:1.2;font-weight:600}.card span{font-size:44px;font-weight:700}
+.pa{display:grid;grid-template-columns:110px 1fr;gap:38px;align-items:center}.pa i{width:110px;height:110px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font:700 52px Inter}
+.pa b{display:block;font-size:54px;font-weight:650;letter-spacing:-.01em}.pa span{font-size:42px;color:var(--mut)}
+.ba{height:150px;border-radius:26px;overflow:hidden;display:flex;background:#E8E5E6}.ba i{height:100%}
+.le{display:grid;grid-template-columns:34px 1fr auto;gap:24px;align-items:center;font-size:44px}.le i{width:34px;height:34px;border-radius:9px}
+.av{width:250px;height:250px;border-radius:50%;object-fit:cover}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="marca" viewBox="8 6 48 54"><path d="M23 23v-3a9 9 0 0 1 18 0v3" fill="none" stroke="var(--m,#9A1459)" stroke-width="4.5" stroke-linecap="round"/><path d="M21 22h22a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8H26l-9 7v-7.6A8 8 0 0 1 13 43V30a8 8 0 0 1 8-8z" fill="var(--m,#9A1459)"/><path d="M28 29v14h9" fill="none" stroke="var(--n,#fff)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="palabra" viewBox="0 0 73 40"><g fill="var(--m,#9A1459)"><rect width="10" height="40" rx="5"/><rect x="21" y="14" width="10" height="26" rx="5"/><rect x="42" width="10" height="40" rx="5"/><rect x="63" y="14" width="10" height="26" rx="5"/></g><g fill="#F0A21B"><circle cx="26" cy="5.5" r="5.5"/><circle cx="68" cy="5.5" r="5"/></g></symbol></svg>
+
+<!-- data-i: segundo en que entra (dentro de la escena) · data-o: segundo en que sale -->
+<div class="e f" data-d="7">
+<p class="num" data-i=".2" style="top:380px;font-size:64px;font-weight:600;text-align:center" id="hora">10:14 p. m.</p>
+<div data-i=".7" style="top:550px"><p class="g y">Hola, ¿tienen algo para el pelo del perro en los muebles?</p></div>
+<div data-i="2.2" style="top:820px"><p class="g y">¿Hola?</p></div>
+<h1 data-i="3.5" style="top:1140px">Nadie contestó. La venta se fue a otra tienda.</h1>
+</div>
+
+<div class="e" data-d="7">
+<h1 data-i=".1" style="top:250px;font-size:76px">En Colombia, comprar en línea ya es costumbre</h1>
+<p data-i=".8" class="num" id="n239" style="top:600px;font-size:330px;font-weight:700;letter-spacing:-.06em;line-height:1;color:var(--b)">0</p>
+<p data-i="1.1" class="s" style="top:960px;font-size:58px;color:var(--ink)">millones de compras entre julio y septiembre de 2026</p>
+<div data-i="2.4" style="top:1200px"><p style="font-size:42px;color:var(--mut)">Mismo trimestre de 2025</p><div style="height:86px;border-radius:18px;background:#CFC9CC;margin:10px 0 26px" id="b25"></div><p style="font-size:42px;color:var(--mut)">2026, con 27,4 % más</p><div style="height:86px;border-radius:18px;background:var(--b);margin-top:10px" id="b26"></div></div>
+<p class="fu" data-i="2.4">Fuente: Cámara Colombiana de Comercio Electrónico, 2026.</p>
+</div>
+
+<div class="e" data-d="9">
+<h1 data-i=".1" style="top:200px;font-size:80px">El problema aparece en la puerta de la casa</h1>
+<p data-i=".7" class="s" style="top:420px">De cada 100 pedidos contraentrega <b id="t42" style="color:var(--ink)">sin confirmar</b></p>
+<div class="gr" data-i=".9" style="top:610px" id="gr"></div>
+<p data-i="1.6" style="top:1545px;font-size:62px;font-weight:650;letter-spacing:-.02em"><span class="num" id="n42" style="font-size:120px;color:var(--b);letter-spacing:-.04em;line-height:1">0</span> se devuelven</p>
+<p class="fu" data-i="1.6">Fuente: operación del vendedor Andrey Rojas, andreybusiness.com. Es la cifra de un solo operador.</p>
+</div>
+
+<div class="e f" data-d="5">
+<div data-i=".1" style="top:330px;display:flex;justify-content:center"><svg style="width:330px;height:372px;--m:#fff;--n:#9A1459"><use href="#marca"/></svg></div>
+<div data-i=".5" style="top:760px;display:flex;justify-content:center"><svg style="width:350px;height:192px;--m:#fff"><use href="#palabra"/></svg></div>
+<h1 data-i="1" style="top:1050px;text-align:center;font-size:84px">La tienda que atiende, vende y confirma cada pedido</h1>
+<img data-i="1.5" src="../productos/lampara.webp" style="left:300px;right:auto;width:480px;top:1420px"><img data-i="1.7" src="../productos/inflador.webp" style="left:15px;right:auto;width:400px;top:1490px"><img data-i="1.9" src="../productos/fuente.webp" style="left:655px;right:auto;width:405px;top:1490px">
+</div>
+
+<div class="e" data-d="13">
+<div style="top:0;left:0;right:0;height:230px;background:#fff;border-bottom:3px solid #E7E3E5;z-index:2;display:flex;align-items:end;gap:28px;padding:0 90px 34px"><svg style="width:100px;height:112px"><use href="#marca"/></svg><div><b style="font-size:54px;line-height:1.1;display:block">Lili</b><span style="font-size:36px;color:var(--mut)">Asesora virtual</span></div></div>
+<div id="ch" style="top:290px"></div>
+</div>
+
+<div class="e" data-d="8">
+<h1 data-i=".1" style="top:210px;font-size:84px">Un negocio sin inventario propio</h1>
+<div class="pa" data-i=".8" style="top:560px"><i>1</i><div><b>Llega el comprador</b><span>Por un anuncio o por WhatsApp</span></div></div>
+<div class="pa" data-i="1.9" style="top:830px"><i>2</i><div><b>Lili vende y confirma</b><span>Solo se despacha lo confirmado</span></div></div>
+<div class="pa" data-i="3" style="top:1100px"><i>3</i><div><b>La bodega aliada despacha</b><span>El producto sale cuando ya hay venta</span></div></div>
+<div class="pa" data-i="4.1" style="top:1370px"><i>4</i><div><b>El cliente recibe y paga</b><span>La transportadora recauda el dinero</span></div></div>
+<div id="lin" style="left:142px;right:auto;width:6px;top:615px;height:0;background:#E3CCD8;z-index:-1"></div>
+</div>
+
+<div class="e" data-d="6">
+<h1 data-i=".1" style="top:210px;font-size:80px">Cada producto pasa primero por la calculadora</h1>
+<p data-i=".6" class="s" style="top:530px">De un pedido promedio salen todos los costos, incluidas las devoluciones.</p>
+<div class="ba" data-i=".8" style="top:760px" id="ba"></div>
+<div id="le" style="top:970px;display:grid;gap:26px"></div>
+<p class="fu" data-i="1">Valores de referencia de la calculadora de la página. No son resultados.</p>
+</div>
+
+<div class="e f" data-d="5">
+<h1 data-i=".05" style="top:260px;text-align:center;font-size:88px">El MVP ya funciona. Lo que sigue es salir a vender.</h1>
+<div data-i=".7" style="top:760px;display:flex;justify-content:center"><img class="av" src="../juan-david.jpg" style="width:330px;height:330px;border:10px solid #fff"></div>
+<p data-i=".9" style="top:1130px;text-align:center;font-size:56px;font-weight:650">Juan David Pachón Moya</p>
+<p data-i="1" class="s" style="top:1210px;text-align:center;font-size:44px">Ingeniero industrial y creador de Lili</p>
+<div data-i="1.3" style="top:1430px;display:flex;justify-content:center"><svg style="width:300px;height:164px;--m:#fff"><use href="#palabra"/></svg></div>
+</div>
+
+<script src="../negocio.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=[...document.querySelectorAll('.e')],DUR=esc.map(e=>+e.dataset.d);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>1-Math.pow(1-cl(x),3);
+$('gr').innerHTML='<i></i>'.repeat(100);
+const orden=[...Array(100).keys()].map(i=>[(i*37+11)%100,i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const CH=[[.3,'y','Tengo un perro y el sofá lleno de pelo. Hasta 200 mil'],[1.7,'l','Te recomiendo el rodillo quitapelos: funciona en telas firmes y no necesita repuestos.'],[2.4,'c','cepillo','Rodillo quitapelos reutilizable','$54.900'],[4.1,'y','Lo quiero, para Ibagué'],[5.2,'l','Combina bien con la aspiradora portátil: el segundo producto tiene 10 % de descuento.'],[5.9,'c','aspiradora','Aspiradora portátil para carro','$139.900'],[7.5,'y','Sí, súmala'],[8.5,'l','Total: $189.300, envío incluido. Pagas en efectivo al recibir. ¿Lo confirmo?'],[10,'y','Sí, confirmo'],[10.9,'l','Pedido LI-2048 confirmado. Llega a Ibagué en 2 a 3 días hábiles.']];
+$('ch').innerHTML=CH.map(c=>c[1]==='c'?`<div style="padding-bottom:26px"><div class="card"><img src="../productos/${c[2]}.webp"><div><b>${c[3]}</b><span>${c[4]}</span></div></div></div>`:`<div style="padding-bottom:26px"><p class="g ${c[1]}">${c[2]}</p></div>`).join('');
+const P=Negocio.porPedido(Negocio.SUPUESTOS),PA=[['Producto','producto','#4B4549'],['Publicidad','publicidad','#F0A21B'],['Flete y devoluciones',null,'#8CC5DD'],['IVA, recaudo y atención',0,'#A9A2A6'],['Queda antes de costos fijos','utilidad','#9A1459']];
+const val=k=>k===null?P.flete+P.devoluciones:k===0?P.iva+P.recaudo+P.atencion:P[k];
+$('ba').innerHTML=PA.map(p=>`<i style="background:${p[2]}"></i>`).join('');
+const ex=PA.map(p=>val(p[1])/P.venta*100),en=ex.map(Math.floor);ex.map((x,i)=>[x-en[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,100-en.reduce((a,b)=>a+b,0)).forEach(x=>en[x[1]]++);// que los porcentajes sumen 100
+$('le').innerHTML=PA.map((p,i)=>`<div class="le"${i===4?' style="font-weight:700;font-size:50px"':''}><i style="background:${p[2]}"></i><span>${p[0]}</span><b class="num">${en[i]} %</b></div>`).join('');
+let hCH=null;
+function pintar(t){
+  let k=0,ini=0;while(k<DUR.length-1&&t>=ini+DUR[k]){ini+=DUR[k];k++}
+  const s=t-ini,d=DUR[k],e=esc[k];
+  esc.forEach((x,i)=>x.style.display=i===k?'block':'none');
+  e.style.opacity=k===0?1:cl(s/.18);
+  e.querySelectorAll('[data-i]').forEach(x=>{const q=ease((s-x.dataset.i)/.55);x.style.opacity=q;x.style.transform=`translateY(${(1-q)*50}px)`});
+  if(k===0)$('hora').textContent=s<2.2?'10:14 p. m.':s<3.5?'10:31 p. m.':'11:02 p. m.';
+  if(k===1){$('n239').textContent=Math.round(239*ease((s-.8)/1.6));const q=ease((s-2.5)/1.1);$('b25').style.width=78.5*q+'%';$('b26').style.width=100*q+'%'}
+  if(k===2){const a=Math.round(42*ease((s-1.6)/1.4)),b=ease((s-5)/1.3),n=Math.round(a-28*b);[...$('gr').children].forEach((c,i)=>{c.style.background=orden.indexOf(i)<n?'#CFC9CC':'#9A1459'});$('n42').textContent=n;$('t42').textContent=s<4.9?'sin confirmar':'confirmados antes de despachar'}
+  if(k===4){const f=[...$('ch').children];let y=0,alto=0;if(!hCH)hCH=f.map(x=>x.offsetHeight);
+    f.forEach((x,i)=>{const q=ease((s-CH[i][0])/.4);x.style.opacity=q;x.style.transform=`translateY(${(1-q)*40}px)`;alto+=hCH[i]*ease((s-CH[i][0]+.15)/.5)});
+    y=Math.max(0,alto-1500);$('ch').style.top=290-y+'px'}
+  if(k===5)$('lin').style.height=810*cl((s-1)/3.3)+'px';
+  if(k===6){[...$('ba').children].forEach((x,i)=>{x.style.width=val(PA[i][1])/P.venta*100*ease((s-.9-i*.35)/.6)+'%'});[...$('le').children].forEach((x,i)=>{const q=ease((s-1-i*.35)/.5);x.style.opacity=q;x.style.transform=`translateY(${(1-q)*30}px)`})}
+}
+window.ESCENAS=DUR.map((d,i)=>['ABCDEFGH'[i],d]);window.pintar=pintar;pintar(0);
+</script></body></html>

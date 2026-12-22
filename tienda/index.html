@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lili, tienda con asesora</title>
+<meta name="author" content="Juan David Pachón Moya">
+<meta name="description" content="Dile a Lili qué necesitas: te recomienda, toma el pedido y lo pagas cuando llega. Tienda de demostración con asesora de ventas por chat.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lili: la tienda que te atiende">
+<meta property="og:description" content="Dile a Lili qué necesitas: te recomienda, toma el pedido y lo pagas cuando llega.">
+<meta property="og:locale" content="es_CO">
+<meta name="theme-color" content="#9A1459">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%239A1459'/%3E%3Cpath d='M23 23v-3a9 9 0 0 1 18 0v3' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M21 22h22a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8H26l-9 7v-7.6A8 8 0 0 1 13 43V30a8 8 0 0 1 8-8z' fill='%23fff'/%3E%3Cpath d='M28 29v14h9' fill='none' stroke='%239A1459' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* Lili, tienda web. La misma línea de Quilate: fondo blanco, un color de marca sólido, la letra del sistema, botones
+   redondos, fichas grises y líneas que separan. Sin degradados. El color es el frambuesa del logo de Lili. */
+:root{--b:#9A1459;--b2:#7C0E46;--bt:#FAEAF2;--ac:#F0A21B;--ink:#1A1A1A;--mut:#5E5E5E;--line:#EBE9EA;--fill:#F4F2F3;--fill2:#E8E5E6;--ok:#137A47;--okt:#E3F3EA;--bad:#B42318;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-padding-top:130px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.lock{overflow:hidden}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.025em;font-weight:700}
+h2{font-size:clamp(23px,2.6vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:650}
+h3{font-size:17px;line-height:1.3;font-weight:600}
+a{color:var(--b);text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.w{max-width:1220px;margin-inline:auto;padding-inline:clamp(16px,3vw,32px)}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mut{color:var(--mut)}.peq{font-size:14px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:24px;background:var(--fill);color:var(--ink);font-weight:600;text-decoration:none;text-align:center}
+.pill:hover{background:var(--fill2)}
+.pill.pri{background:var(--b);color:#fff}.pill.pri:hover{background:var(--b2)}
+.pill.w100{width:100%}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.lk{color:var(--b);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.sec{padding-block:clamp(40px,6vw,72px);border-top:2px solid var(--line)}
+.enc{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;margin-bottom:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Encabezado de tienda */
+.aviso{background:var(--bt);color:var(--b2);font-size:14px;text-align:center;padding:8px 16px}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:8px 28px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;min-height:44px}
+.logo .m{width:36px;height:36px}.logo .p{width:60px;height:33px}
+.nav{display:flex;gap:6px clamp(14px,2vw,28px);overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:var(--mut);text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.nav a:hover{color:var(--ink)}.nav a[aria-current=page]{color:var(--b);border-bottom-color:var(--b);font-weight:600}
+.busca{flex:1;display:flex;align-items:center;gap:8px;height:44px;border-radius:22px;background:var(--fill);padding:0 16px;max-width:340px;margin-left:auto}
+.busca .i{width:20px;height:20px;color:var(--mut)}
+.busca input{border:0;background:none;outline:0;width:100%;font-size:16px;height:100%}
+.busca:focus-within{outline:3px solid var(--b)}
+.car{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.car:hover{background:var(--fill)}
+.car b{position:absolute;top:2px;right:0;min-width:20px;height:20px;border-radius:10px;background:var(--b);color:#fff;font-size:13px;line-height:20px;text-align:center;padding:0 5px}
+@media (max-width:860px){.top .w{gap:0 10px}.busca{max-width:none;order:2}.car{order:3}.nav{order:4;width:calc(100% + 32px);margin-inline:-16px;padding-inline:16px;gap:22px}.logo .p{display:none}}
+
+/* Portada */
+.hero{background:var(--b);color:#fff;overflow:clip}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 48px;align-items:center;padding-block:clamp(32px,5vw,64px)}
+.hero h1{max-width:13ch;font-size:clamp(34px,5.2vw,60px)}
+.hero .sub{margin-top:16px;font-size:clamp(17px,1.6vw,20px);max-width:44ch;color:#FBE3EE}
+.pide{display:flex;gap:8px;margin-top:26px;background:#fff;border-radius:30px;padding:6px 6px 6px 22px;max-width:520px}
+.pide input{flex:1;border:0;outline:0;background:none;font-size:17px;color:var(--ink)}
+.pide:focus-within{outline:3px solid var(--ac);outline-offset:2px}
+.env{width:48px;height:48px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;flex:none}
+.env:hover{background:var(--b2)}.env:disabled{opacity:.4}
+.sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sug button{min-height:44px;padding:4px 16px;border-radius:22px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);color:#fff;font-weight:500;font-size:15px}
+.sug button:hover{background:rgba(255,255,255,.12)}
+.foto{position:relative;aspect-ratio:1.12;max-height:440px;width:100%}
+.foto img{position:absolute;display:block;height:auto}
+.foto .a{width:58%;left:21%;top:6%}.foto .b{width:46%;left:-4%;bottom:-4%}.foto .c{width:47%;right:-3%;bottom:-6%}
+@media (max-width:700px){.sug{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.sug::-webkit-scrollbar{display:none}.sug button{flex:none}.fab{min-height:54px;font-size:16px;padding:0 20px 0 9px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.fab svg{width:36px;height:36px}}
+@media (max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr);padding-bottom:8px}.foto{aspect-ratio:1.55;max-width:430px;margin-inline:auto}.foto .a{width:44%;left:28%;top:2%}.foto .b{width:37%;left:0;bottom:2%}.foto .c{width:37%;right:0;bottom:0}}
+
+/* Garantías de compra */
+.gar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px;padding-block:28px}
+.gar li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.gar .c{width:44px;height:44px;border-radius:50%;background:var(--bt);color:var(--b);display:grid;place-items:center}
+.gar b{display:block;font-weight:600}.gar small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+@media (max-width:900px){.gar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.gar li{grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}}
+
+/* Categorías y productos */
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cats a{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--fill);border-radius:18px;padding:6px 6px 6px 20px;color:var(--ink);text-decoration:none;font-weight:600;min-height:112px;overflow:hidden}
+.cats a:hover{background:var(--fill2)}.cats img{width:104px;height:104px}
+@media (max-width:980px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.cats a{flex-direction:column;align-items:flex-start;padding:14px 14px 0;font-size:15px}.cats img{width:86px;height:86px;align-self:flex-end}}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}
+.pr{position:relative;display:flex;flex-direction:column}
+.pr .im{display:block;background:var(--fill);border-radius:18px;aspect-ratio:1;padding:4%;transition:background .15s}
+.pr:hover .im{background:var(--fill2)}
+.pr img{display:block;width:100%;height:100%;object-fit:contain}
+.pr h3{margin-top:12px;font-weight:500;padding-right:4px}
+.pr h3 a{color:inherit;text-decoration:none}.pr h3 a::after{content:"";position:absolute;inset:0}
+.pr .pie{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
+.pr .pie b{font-size:19px;letter-spacing:-.01em}
+.mas{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;flex:none}
+.mas:hover{background:var(--b2)}
+.fil{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:26px}
+.fil a{min-height:44px;padding:0 18px;border-radius:22px;background:var(--fill);color:var(--ink);text-decoration:none;font-weight:500;display:flex;align-items:center}
+.fil a[aria-current=true]{background:var(--b);color:#fff}
+.sel{height:44px;border-radius:22px;border:0;background:var(--fill);padding:0 14px}
+.fil .sel{margin-left:auto}
+@media (max-width:700px){.fil .sel{margin-left:0;width:100%}}
+
+/* Conversación de ejemplo y pasos */
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(28px,6vw,88px);align-items:center}
+@media (max-width:860px){.dos{grid-template-columns:minmax(0,1fr)}}
+.pasos{counter-reset:p;margin-top:22px}
+.pasos li{position:relative;counter-increment:p;padding:0 0 22px 52px}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:-3px;width:34px;height:34px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font-weight:600}
+.pasos li::after{content:"";position:absolute;left:16px;top:36px;bottom:3px;width:2px;background:var(--line)}
+.pasos li:last-child{padding-bottom:0}.pasos li:last-child::after{display:none}
+.pasos b{display:block;font-size:18px;font-weight:600}
+.pasos span{color:var(--mut)}
+.char{background:var(--fill);border-radius:24px;padding:clamp(18px,3vw,30px)}
+.g{max-width:86%;width:fit-content;padding:10px 15px;border-radius:18px;margin:7px 0;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere}
+.g.l{background:var(--fill);border-bottom-left-radius:6px}.char .g.l{background:#fff}
+.g.y{margin-left:auto;background:var(--b);color:#fff;border-bottom-right-radius:6px}
+
+/* Video y creador */
+.oscuro{background:var(--b);color:#fff;border-top:0}
+.oscuro .mut{color:#FBE3EE}
+.vid{width:min(100%,310px);margin-inline:auto}
+.vid video{display:block;width:100%;aspect-ratio:9/16;border-radius:22px;background:#fff;object-fit:cover}
+.vgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px clamp(28px,6vw,88px);align-items:center}
+@media (max-width:760px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+.cif{margin:24px 0 28px;display:grid;gap:18px}
+.cif li{display:grid;grid-template-columns:minmax(0,235px) minmax(0,1fr);gap:4px 20px;align-items:baseline;border-top:1px solid rgba(255,255,255,.28);padding-top:16px}
+.cif b{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;line-height:1.1}
+.oscuro a:not(.pill){color:#fff}
+.oscuro .pill{background:#fff;color:var(--b)}.oscuro .pill:hover{background:var(--bt)}
+@media (max-width:480px){.cif li{grid-template-columns:minmax(0,1fr)}}
+.cre{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px clamp(24px,4vw,56px);align-items:center}
+.cre>img{width:100%;height:auto;max-width:200px;aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--bt)}
+.cre p+p,.txt p+p{margin-top:12px}.cre p{max-width:66ch}
+@media (max-width:640px){.cre{grid-template-columns:minmax(0,1fr)}.cre>img{max-width:132px}}
+.tra{margin-top:20px}
+.tra li{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid var(--line)}
+.tra li>b{color:var(--b);font-weight:600}.tra span b{display:block}
+@media (max-width:480px){.tra li{grid-template-columns:minmax(0,1fr)}}
+
+/* Ficha de producto */
+.fich{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,72px);align-items:start;padding-block:20px clamp(40px,6vw,64px)}
+@media (max-width:820px){.fich{grid-template-columns:minmax(0,1fr)}}
+.gran{background:var(--fill);border-radius:28px;aspect-ratio:1;padding:6%}
+.gran img{display:block;width:100%;height:100%;object-fit:contain}
+.fich h1{font-size:clamp(28px,3.4vw,40px)}
+.pre{font-size:32px;font-weight:700;letter-spacing:-.02em;margin-top:14px}
+.linea{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.cant{display:flex;align-items:center;background:var(--fill);border-radius:24px;height:48px}
+.cant button{width:46px;height:48px;border-radius:24px;display:grid;place-items:center;font-size:22px}
+.cant button:hover{background:var(--fill2)}.cant output{min-width:26px;text-align:center;font-weight:600}
+.caja{background:var(--fill);border-radius:18px;padding:18px 20px;margin-top:20px}
+.lleg{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.lleg select{height:46px;border-radius:12px;border:0;background:#fff;padding:0 12px;flex:1 1 170px}
+.dl{margin-top:26px}
+.dl div{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.dl dt{color:var(--mut)}
+.sin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.sin>div{border-radius:16px;padding:16px 18px;background:var(--okt)}.sin>div+div{background:#FFF1D6}
+.sin b{display:block;margin-bottom:2px}
+@media (max-width:480px){.sin{grid-template-columns:minmax(0,1fr)}}
+.comb{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;background:var(--bt);border-radius:24px;padding:20px clamp(18px,3vw,32px)}
+.comb .par{display:flex;align-items:center;gap:4px}.comb .par img{width:104px;height:104px}
+.comb .tx{flex:1 1 260px}
+
+/* Compra y pedidos */
+.pag{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px clamp(28px,5vw,72px);align-items:start;padding-block:28px 64px}
+@media (max-width:860px){.pag{grid-template-columns:minmax(0,1fr)}}
+.cam{display:block;margin-top:18px}.cam>span{display:block;font-weight:600;margin-bottom:6px}
+.cam input{width:100%;height:52px;border-radius:14px;border:0;background:var(--fill);padding:0 16px;font-size:16px}
+.cam input[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--bad)}
+.err{display:block;color:var(--bad);font-size:14px;margin-top:5px}
+.ops{display:grid;gap:10px;margin-top:10px;border:0;padding:0;margin-inline:0}
+.ops legend{font-weight:600;padding:0;margin:22px 0 10px}
+.op{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 18px;border-radius:14px;background:var(--fill);cursor:pointer}
+.op input,.ck input{accent-color:var(--b);width:22px;height:22px;flex:none;margin:0}
+.op small{display:block;color:var(--mut);font-size:14px}
+.ck{display:flex;gap:12px;align-items:flex-start;margin:22px 0;font-size:15px}
+.res{background:var(--fill);border-radius:22px;padding:22px}
+.it{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--fill2)}
+.it:first-child{border-top:0}
+.it img{width:72px;height:72px;border-radius:12px;background:#fff}
+.it .cant{height:44px;background:#fff;width:fit-content;margin-top:6px}.it .cant button{height:44px;width:44px}
+.tot{display:grid;gap:8px;border-top:1px solid var(--fill2);margin-top:8px;padding-top:14px}
+.tot div{display:flex;justify-content:space-between;gap:12px}.tot .f{font-size:21px;font-weight:700}
+.ped{border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);margin-top:18px}
+.ped .enc{margin-bottom:18px;align-items:start}
+.est{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.est li{border-top:6px solid var(--fill2);border-radius:3px;padding-top:10px;color:var(--mut);font-size:15px}
+.est li.h{border-color:var(--b);color:var(--ink)}.est li.h b{font-weight:600}
+.est b{display:block;font-weight:500}.est small{display:block;font-size:13px;line-height:1.35;color:var(--mut)}
+@media (max-width:600px){.est{grid-template-columns:minmax(0,1fr);gap:0}.est li{border-top:0;border-left:6px solid var(--fill2);border-radius:0;padding:4px 0 14px 14px}.est li.h{border-color:var(--b)}}
+
+/* Negocio */
+.cal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(28px,5vw,72px);align-items:start}
+@media (max-width:860px){.cal{grid-template-columns:minmax(0,1fr)}}
+.ra{display:block;margin-top:16px}.ra>span{display:flex;justify-content:space-between;gap:10px}
+.ra input{display:block;width:100%;height:34px;accent-color:var(--b);margin:0}
+.dia{font-size:clamp(64px,10vw,116px);font-weight:700;letter-spacing:-.05em;line-height:.95;color:var(--b)}
+.barra{display:flex;height:22px;border-radius:11px;overflow:hidden;background:var(--fill2);margin:22px 0 6px}
+.barra i{height:100%}
+.ley li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.ley li:first-child{border-top:0}.ley i{width:12px;height:12px;border-radius:4px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.kp div{background:var(--fill);border-radius:16px;padding:14px 16px}.kp b{display:block;font-size:clamp(17px,1.6vw,20px);letter-spacing:-.02em}
+.kp span{font-size:14px;color:var(--mut);line-height:1.3;display:block}
+@media (max-width:480px){.kp{grid-template-columns:minmax(0,1fr)}.kp div{display:flex;justify-content:space-between;gap:12px;align-items:center}}
+.pal li{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) 116px;gap:6px 18px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.pal li:first-child{border-top:0}
+.pal .t{height:26px;border-radius:6px;background:var(--fill);overflow:hidden}.pal .t i{display:block;height:100%;background:var(--b)}
+.pal .no i{background:repeating-linear-gradient(135deg,#C9C4C6 0 8px,#DDD9DB 8px 16px)}
+.pal b{text-align:right}
+@media (max-width:700px){.pal li{grid-template-columns:minmax(0,1fr) auto}.pal .t{grid-row:2;grid-column:1/-1}}
+.hoy li{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) minmax(0,1fr);gap:6px 24px;padding:15px 0;border-top:1px solid var(--line)}
+.hoy li:first-child{border-top:0;font-weight:600}.hoy li:first-child span:last-child{color:var(--b)}
+.hoy li>b{font-weight:600}
+@media (max-width:640px){.hoy li:first-child{display:none}.hoy li{grid-template-columns:minmax(0,1fr)}.hoy span::before{content:attr(data-t) ": ";font-weight:600}.hoy span:last-child::before{color:var(--b)}}
+.txt{max-width:72ch}.txt h2{margin-top:34px;margin-bottom:8px;font-size:22px}
+.ptop{padding-block:clamp(28px,4vw,48px) 26px}.ptop .mut{margin-top:12px;max-width:62ch;font-size:18px}
+
+.foot{border-top:2px solid var(--line);padding-block:32px 110px;font-size:15px;color:var(--mut)}
+.foot .w{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px 60px}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 24px}.foot nav a{min-height:44px;display:flex;align-items:center}
+@media (max-width:700px){.foot .w{grid-template-columns:minmax(0,1fr)}}
+
+/* Chat, carrito y aviso */
+.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:10px;min-height:60px;padding:0 24px 0 12px;border-radius:30px;background:var(--b);color:#fff;font-weight:600;font-size:17px;box-shadow:0 0 0 4px #fff}
+.fab:hover{background:var(--b2)}.fab svg{width:40px;height:40px}
+.velo{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:40}
+.lado{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:#fff;z-index:41;display:flex;flex-direction:column;animation:ent .2s ease-out}
+.lado header{display:flex;align-items:center;gap:12px;padding:12px 10px 12px 18px;border-bottom:1px solid var(--line)}
+.lado header>div{flex:1}.lado header b{display:block;font-size:18px}.lado header span{display:block;font-size:14px;color:var(--mut);line-height:1.3}
+.lado header>svg{width:44px;height:44px}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}.ib:hover{background:var(--fill)}
+.log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px}
+.log .g{animation:pop .18s ease both}
+.mini{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 12px 8px 8px;margin:7px 0;max-width:94%;animation:pop .18s ease both}
+.mini img{width:84px;height:84px;border-radius:12px;background:var(--fill)}
+.mini b{display:block;font-weight:600;line-height:1.25}
+.mini .pills{gap:8px;margin-top:6px}.mini .pill{min-height:44px;padding:0 16px;font-size:15px}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.chs button{min-height:44px;padding:4px 16px;border-radius:22px;box-shadow:inset 0 0 0 1.5px var(--b);color:var(--b);font-weight:600;font-size:15px}
+.chs button:hover{background:var(--bt)}
+.comp{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.comp input{flex:1;height:48px;border-radius:24px;border:0;background:var(--fill);padding:0 18px;font-size:16px}
+.cuer{flex:1;overflow-y:auto;padding:8px 18px}.pielado{padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.lado .it .cant{background:var(--fill)}.lado .it img{background:var(--fill)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#232323;color:#fff;padding:13px 20px;border-radius:14px;z-index:50;max-width:calc(100% - 32px);width:max-content;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes ent{from{transform:translateX(40px);opacity:.4}}@keyframes pop{from{opacity:0;transform:translateY(5px)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="marca" viewBox="8 6 48 54"><path d="M23 23v-3a9 9 0 0 1 18 0v3" fill="none" stroke="var(--m,#9A1459)" stroke-width="4.5" stroke-linecap="round"/><path d="M21 22h22a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8H26l-9 7v-7.6A8 8 0 0 1 13 43V30a8 8 0 0 1 8-8z" fill="var(--m,#9A1459)"/><path d="M28 29v14h9" fill="none" stroke="var(--n,#fff)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="palabra" viewBox="0 0 73 40"><g fill="var(--m,#9A1459)"><rect x="0" y="0" width="10" height="40" rx="5"/><rect x="21" y="14" width="10" height="26" rx="5"/><rect x="42" y="0" width="10" height="40" rx="5"/><rect x="63" y="14" width="10" height="26" rx="5"/></g><g fill="#F0A21B"><circle cx="26" cy="5.5" r="5.5"/><circle cx="68" cy="5.5" r="5"/></g></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5.5 8.5h13l1 12h-15z"/><path d="M8.8 11V7.2a3.2 3.2 0 0 1 6.4 0V11"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+<symbol id="i-env" viewBox="0 0 24 24"><path d="M4 11.8L20 4.5l-6.9 15.8-2.2-6.6zM10.9 13.7L20 4.5"/></symbol>
+<symbol id="i-bil" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.2 12h.01M17.8 12h.01"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 6.5h11v10H3zM14 10h4l3 3.2v3.3h-7z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+<symbol id="i-dev" viewBox="0 0 24 24"><path d="M8.5 5L4.5 9l4 4"/><path d="M4.5 9h9.5a5 5 0 0 1 0 10H8"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5z"/></symbol>
+<symbol id="i-ref" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M19.5 4.5V9H15"/></symbol>
+</svg>
+
+<p class="aviso">Tienda de demostración. Los productos son de ejemplo y ningún pedido se cobra ni se despacha.</p>
+<header class="top"><div class="w">
+<a class="logo" href="#inicio" aria-label="Lili, inicio"><svg class="m" aria-hidden="true"><use href="#marca"/></svg><svg class="p" aria-hidden="true"><use href="#palabra"/></svg></a>
+<nav class="nav" aria-label="Principal"><a href="#catalogo" data-n="catalogo">Tienda</a><a href="#funciona" data-n="funciona">Cómo funciona</a><a href="#negocio" data-n="negocio">El negocio</a><a href="#creador" data-n="creador">Creador</a><a href="#pedidos" data-n="pedidos">Mis pedidos</a></nav>
+<form class="busca" id="busF" role="search"><svg class="i"><use href="#i-bus"/></svg><input id="bus" type="search" placeholder="Buscar" aria-label="Buscar productos" autocomplete="off"></form>
+<button class="car" id="carB" type="button" aria-label="Abrir carrito"><svg class="i" style="width:27px;height:27px"><use href="#i-car"/></svg><b id="carN" hidden></b></button>
+</div></header>
+
+<main id="main">
+<!-- Inicio -->
+<section data-v="inicio">
+<div class="hero"><div class="w">
+<div>
+<h1 tabindex="-1">Dile a Lili qué necesitas y págalo cuando llegue</h1>
+<p class="sub">Lili es la asesora de la tienda. Te recomienda, resuelve tus dudas y toma el pedido en la misma conversación.</p>
+<form class="pide" id="heroF"><input id="heroQ" type="text" maxlength="300" autocomplete="off" placeholder="El pelo del perro no sale del sofá" aria-label="Escribe qué necesitas"><button class="env" type="submit" aria-label="Preguntarle a Lili"><svg class="i"><use href="#i-env"/></svg></button></form>
+<div class="sug" id="heroS"></div>
+</div>
+<div class="foto" aria-hidden="true"><img class="a" src="productos/lampara.webp" alt="" width="800" height="800"><img class="b" src="productos/inflador.webp" alt="" width="800" height="800"><img class="c" src="productos/fuente.webp" alt="" width="800" height="800"></div>
+</div></div>
+<div class="w"><ul class="gar">
+<li><span class="c"><svg class="i"><use href="#i-bil"/></svg></span><div><b>Pagas al recibir</b><small>En efectivo, en la puerta de tu casa</small></div></li>
+<li><span class="c"><svg class="i"><use href="#i-cam"/></svg></span><div><b>Envío incluido</b><small>El precio que ves es el que pagas</small></div></li>
+<li><span class="c"><svg class="i"><use href="#i-dev"/></svg></span><div><b>5 días hábiles para devolver</b><small>Sin dar explicaciones</small></div></li>
+<li><span class="c"><svg class="i"><use href="#i-chat"/></svg></span><div><b>Respuesta inmediata</b><small>Lili atiende a cualquier hora</small></div></li>
+</ul></div>
+<div class="sec"><div class="w"><div class="enc"><h2>Compra por categoría</h2></div><div class="cats" id="cats"></div></div></div>
+<div class="sec"><div class="w"><div class="enc"><h2>Productos para resolver algo hoy</h2><a class="lk" href="#catalogo">Ver los 12 productos</a></div><div class="grid" id="gIni"></div></div></div>
+<div class="sec"><div class="w dos">
+<div><h2>Una compra completa cabe en una conversación</h2>
+<ol class="pasos"><li><b>Cuentas el problema</b><span>No hace falta saber el nombre del producto ni la marca.</span></li><li><b>Lili recomienda con razones</b><span>Lo bueno, lo que debes saber antes y cuánto cuesta, dentro de tu presupuesto.</span></li><li><b>Confirmas los datos</b><span>Ciudad, dirección y celular. Lili los repite antes de despachar.</span></li><li><b>Recibes y pagas</b><span>Con el número de pedido, Lili te dice dónde va.</span></li></ol>
+<div class="pills" style="margin-top:26px"><button class="pill pri" type="button" data-chat="">Escribirle a Lili</button></div></div>
+<div class="char" role="img" aria-label="Ejemplo de conversación: la persona cuenta que el pelo del perro no sale del sofá, Lili recomienda el rodillo quitapelos, aclara que no sirve para ropa delgada y suma el pedido"><p class="g y">El pelo del perro no sale del sofá</p><p class="g l">Te recomiendo el rodillo quitapelos reutilizable: reemplaza los rollos de cinta. Cuesta $54.900 con envío incluido.</p><p class="g y">¿Sirve para ropa?</p><p class="g l">Ten en cuenta que funciona en telas firmes, no en ropa delgada.</p><p class="g y">Lo quiero, para Ibagué</p><p class="g l">Listo, agregué el rodillo quitapelos reutilizable. Combina bien con la aspiradora portátil para carro: el segundo producto tiene 10 % de descuento. ¿Lo sumo?</p></div>
+</div></div>
+<div class="sec oscuro" id="video"><div class="w vgrid">
+<figure class="vid"><video src="video-1min.mp4" poster="portada.jpg" controls playsinline preload="none"></video></figure>
+<div><h2>Lili en un minuto</h2><p class="mut" style="margin-top:12px;max-width:56ch;font-size:18px">Vender en línea en Colombia ya no es el reto. El reto es atender a cada persona a tiempo y despachar solo lo que se va a pagar.</p>
+<ul class="cif"><li><b class="num">239 millones</b><span>de compras en línea hubo en Colombia entre julio y septiembre de 2026, 27,4 % más que un año antes. <a href="https://impactotic.co/formatos/noticias-tic/comercio-electronico-colombia-tendencias-2027/" target="_blank" rel="noopener">CCCE</a></span></li>
+<li><b class="num">42 % a 14 %</b><span>bajan las devoluciones cuando el pedido contraentrega se confirma antes de despachar, en la operación de un vendedor colombiano. <a href="https://www.andreybusiness.com/blog/por-que-el-dropshipping-contraentrega-no-es-tan-rentable-como-piensas" target="_blank" rel="noopener">Andrey Rojas</a></span></li></ul>
+<div class="pills"><a class="pill" href="#negocio">Ver el negocio</a></div></div>
+</div></div>
+<div class="sec" style="border-top:0"><div class="w" data-creador></div></div>
+</section>
+
+<!-- Catálogo -->
+<section data-v="catalogo" hidden><div class="w"><div class="ptop"><h1 tabindex="-1" id="catT">Tienda</h1></div><div class="fil" id="fil"></div><div class="grid" id="gCat"></div><div id="catVacio" class="caja" style="margin:0 0 40px" hidden></div><div style="height:64px"></div></div></section>
+
+<!-- Producto -->
+<section data-v="producto" hidden><div class="w" id="ficha"></div></section>
+
+<!-- Pago -->
+<section data-v="pagar" hidden><div class="w"><div class="ptop" style="padding-bottom:0"><h1 tabindex="-1">Terminar la compra</h1></div><div class="pag" id="pag">
+<form id="pagF" novalidate>
+<label class="cam" for="fn"><span>Nombre y apellido</span><input id="fn" name="nombre" autocomplete="name"><span class="err" id="e-fn" hidden></span></label>
+<label class="cam" for="fc"><span>Celular</span><input id="fc" name="celular" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="300 123 4567"><span class="err" id="e-fc" hidden></span></label>
+<label class="cam" for="fu"><span>Ciudad o municipio</span><input id="fu" name="ciudad" list="ciu" autocomplete="address-level2"><datalist id="ciu"></datalist><span class="err" id="e-fu" hidden></span></label>
+<label class="cam" for="fd"><span>Dirección</span><input id="fd" name="direccion" autocomplete="street-address" placeholder="Carrera 5 # 10-20, barrio Belén"><span class="err" id="e-fd" hidden></span></label>
+<fieldset class="ops"><legend>Forma de pago</legend>
+<label class="op"><input type="radio" name="pago" id="p1" value="contraentrega" checked><span>Efectivo al recibir<small>Le pagas a la transportadora en tu puerta</small></span></label>
+<label class="op"><input type="radio" name="pago" id="p2" value="anticipado"><span>Bre‑B o PSE antes del envío<small>5 % de descuento sobre el total</small></span></label></fieldset>
+<label class="ck" for="fa"><input type="checkbox" id="fa"><span>Autorizo usar estos datos para gestionar el pedido. En esta demostración se guardan solo en este navegador. <a href="#politicas">Leer la política</a></span></label>
+<span class="err" id="e-fa" hidden></span>
+<button class="pill pri w100" type="submit" id="pagB">Confirmar pedido de prueba</button>
+</form>
+<aside class="res" id="pagR" aria-live="polite"></aside>
+</div></div></section>
+
+<!-- Pedidos -->
+<section data-v="pedidos" hidden><div class="w"><div class="ptop" style="padding-bottom:8px"><h1 tabindex="-1">Mis pedidos</h1><p class="mut">Cada pedido avanza por cuatro etapas. En la versión final, la bodega y la transportadora las actualizan; aquí las puedes simular.</p></div><div id="peds" style="padding-bottom:64px"></div></div></section>
+
+<!-- Cómo funciona -->
+<section data-v="funciona" hidden><div class="w"><div class="ptop"><h1 tabindex="-1">Lili vende, la bodega aliada despacha</h1><p class="mut">Es una tienda sin inventario propio. El producto sale de la bodega del proveedor cuando ya hay un comprador confirmado.</p></div>
+<div class="dos" style="align-items:start;padding-bottom:56px">
+<ol class="pasos" style="margin-top:0"><li><b>La persona llega por un anuncio o una búsqueda</b><span>Entra a la tienda o escribe por WhatsApp. La misma Lili atiende en los dos canales.</span></li><li><b>Lili entiende y recomienda</b><span>La IA interpreta el mensaje. El producto, el precio y los descuentos salen del catálogo y de reglas fijas.</span></li><li><b>Lili confirma el pedido</b><span>Verifica ciudad, dirección, celular y forma de pago. Lo que no se confirma no se despacha.</span></li><li><b>La bodega aliada empaca</b><span>Recibe la orden con la guía lista y descuenta la unidad de sus existencias.</span></li><li><b>La transportadora entrega y cobra</b><span>El comprador paga en su puerta y el dinero se liquida al negocio, ya descontado el producto y el flete.</span></li><li><b>Lili acompaña después de la venta</b><span>Informa dónde va el pedido y recibe cambios, garantías y devoluciones.</span></li></ol>
+<div class="char"><h3>Qué decide la IA y qué no</h3><p class="mut" style="margin-top:8px">Lili no puede inventar un precio, un descuento ni un tiempo de entrega. La IA solo propone qué necesita la persona, y un programa revisa esa propuesta contra el catálogo antes de responder.</p><p class="mut" style="margin-top:12px">Si la IA no está disponible, la tienda sigue vendiendo con reglas. Los números de tarjeta que alguien escriba en el chat se rechazan y no salen del navegador.</p><div class="pills" style="margin-top:18px"><button class="pill pri" type="button" data-chat="¿Me das un descuento?">Pídele un descuento</button></div></div>
+</div></div>
+<div class="sec"><div class="w"><h2>Qué hay hoy y qué se agrega con la inversión</h2>
+<ul class="hoy" style="margin-top:18px"><li><b></b><span>En este MVP</span><span>Con la inversión</span></li>
+<li><b>Catálogo</b><span data-t="Hoy">12 productos de ejemplo</span><span data-t="Después">Productos reales de bodegas aliadas, con existencias al día</span></li>
+<li><b>Lili</b><span data-t="Hoy">Vende en la página con reglas y un catálogo; su código para WhatsApp está escrito</span><span data-t="Después">IA para interpretar mensajes abiertos y número propio, verificado, en WhatsApp, Instagram y Messenger</span></li>
+<li><b>Pagos</b><span data-t="Hoy">Simulados</span><span data-t="Después">Recaudo contraentrega con transportadora, Bre‑B y PSE</span></li>
+<li><b>Despacho</b><span data-t="Hoy">Etapas simuladas</span><span data-t="Después">Guías automáticas y seguimiento con la transportadora</span></li>
+<li><b>Clientes</b><span data-t="Hoy">Visitas invitadas</span><span data-t="Después">Publicidad en Meta y TikTok, medida por pedido entregado</span></li>
+<li><b>Control</b><span data-t="Hoy">Calculadora y pedidos de la sesión</span><span data-t="Después">Tablero diario con utilidad por producto, ciudad y anuncio</span></li></ul></div></div></section>
+
+<!-- Negocio -->
+<section data-v="negocio" hidden><div class="w"><div class="ptop"><h1 tabindex="-1">Cuántos pedidos hacen rentable la tienda</h1><p class="mut">Mueve los supuestos. Son valores de referencia, no resultados: se reemplazan con los datos de la bodega aliada y de los primeros anuncios.</p></div>
+<div class="cal" style="padding-bottom:56px"><div><div aria-live="polite"><p class="dia num" id="nDia"></p><p id="nDiaT" style="font-size:19px;margin-top:8px;max-width:36ch"></p></div><div class="kp" id="nKp"></div>
+<p style="margin-top:28px;font-weight:600">A dónde va la venta de cada pedido que entra</p><div class="barra" id="nBar"></div><ul class="ley" id="nLey"></ul></div>
+<div class="char"><h3>Supuestos</h3><div id="nSup"></div><div class="pills" style="margin-top:18px"><button class="pill" type="button" id="nRes" style="background:#fff">Volver a los valores iniciales</button></div><p class="peq mut" style="margin-top:16px">Los valores de flete, recaudo, publicidad y devoluciones parten de los rangos que publica un <a href="https://www.andreybusiness.com/colombia/blog/estas-perdiendo-dinero-con-tu-negocio-de-dropshipping-contraentrega" target="_blank" rel="noopener">vendedor colombiano de contraentrega</a>. La utilidad es antes de impuesto de renta. Esta página no es una oferta de inversión.</p></div></div></div>
+<div class="sec"><div class="w"><h2>Las palancas que mueve Lili</h2><p class="mut" style="margin:10px 0 18px;max-width:66ch">Pedidos al día que se necesitan para la misma meta, si cambia un solo factor. Entre más corta la barra, mejor.</p><ul class="pal" id="nPal"></ul></div></div>
+<div class="sec"><div class="w"><div class="enc"><h2>Pedidos de esta sesión</h2><a class="lk" href="#catalogo">Hacer una compra de prueba</a></div><div id="nPed"></div></div></div></section>
+
+<!-- Creador -->
+<section data-v="creador" hidden><div class="w"><div style="padding-block:clamp(28px,4vw,48px) 40px" data-creador></div>
+<div class="dos" style="align-items:start;padding-bottom:64px"><div><h2>El camino hasta Lili</h2><ul class="tra">
+<li><b>2018–2019</b><span><b>PriceX</b>Comparador de precios de tecnología. Leía los catálogos de tres cadenas. Lo cerramos porque las condiciones de las tiendas no dejaban margen.</span></li>
+<li><b>2019–2024</b><span><b>Tecompro.co</b>Tiendas en línea y cobro con QR para micronegocios. Cerca de 30 clientes, con unos 100 puntos de venta.</span></li>
+<li><b>2023</b><span><b>Superintendencia de Industria y Comercio</b>Contratista de la Red Nacional de Protección al Consumidor, con verificación en campo.</span></li>
+<li><b>2026</b><span><b>Lili</b>Primero, un asistente que compara y recomienda. Ahora, la asesora de su propia tienda.</span></li></ul></div>
+<div><h2>Lo que aprendí y aplico aquí</h2><p style="margin-top:14px">PriceX me enseñó a revisar el margen antes de construir. Por eso esta tienda trae su calculadora: si un producto no deja utilidad después de publicidad, flete, devoluciones e IVA, no entra al catálogo.</p><p style="margin-top:12px">De Tecompro.co quedó otra lección: crecer sin utilidad no es un negocio. Lili mide pedidos entregados y pagados, no visitas.</p>
+<figure style="margin-top:22px"><a href="https://jdpachon9.github.io/pricex-tecompro/" target="_blank" rel="noopener"><img src="entrevista.jpg" alt="Juan David Pachón en la entrevista de la Universidad Sergio Arboleda" width="960" height="540" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px"></a><figcaption class="peq mut" style="margin-top:8px">Entrevista de la Universidad Sergio Arboleda sobre Tecompro.co, 2020. Está completa en mi <a href="https://jdpachon9.github.io/pricex-tecompro/" target="_blank" rel="noopener">página de trayectoria</a>.</figcaption></figure></div></div></div></section>
+
+<!-- Políticas -->
+<section data-v="politicas" hidden><div class="w"><div class="ptop"><h1 tabindex="-1">Políticas de la tienda</h1><p class="mut">Así funcionarían en la versión final. Hoy la tienda es una demostración y no vende.</p></div><div class="txt" style="padding-bottom:64px">
+<h2 style="margin-top:0">Envíos</h2><p>El precio incluye el envío. A ciudades principales llega en 1 a 4 días hábiles y a otros municipios, en 3 a 7. El plazo se informa antes de confirmar el pedido.</p>
+<h2>Derecho de retracto</h2><p>El comprador puede devolver el producto dentro de los cinco días hábiles siguientes a la entrega, sin dar explicaciones, en las mismas condiciones en que lo recibió. Asume el envío de regreso y recibe su dinero en máximo quince días calendario (artículo 47 de la Ley 1480 de 2011, modificado por la Ley 2439 de 2024).</p>
+<h2>Garantía</h2><p>Todos los productos tienen garantía legal. Si uno llega dañado o falla, el comprador lo informa en el chat con su número de pedido y se gestiona la reparación, el cambio o la devolución del dinero.</p>
+<h2>Datos personales</h2><p>En esta demostración, el nombre, el celular y la dirección se guardan solo en el navegador de quien los escribe. No llegan a ningún servidor de la tienda. Se pueden borrar aquí mismo.</p><p>Cuando Lili no entiende un mensaje y la IA está disponible, le envía solo ese mensaje para interpretarlo, nunca los datos del pedido. En la versión final se pedirá autorización previa, según la Ley 1581 de 2012.</p>
+<div class="pills" style="margin-top:20px"><button class="pill" type="button" id="borrar">Borrar mis datos de este navegador</button></div></div></div></section>
+</main>
+
+<footer class="foot"><div class="w"><div><svg width="60" height="33" aria-hidden="true"><use href="#palabra"/></svg><p style="margin-top:12px;max-width:62ch">Lili es un proyecto de Juan David Pachón Moya en etapa de MVP. Productos, precios, existencias e imágenes son de referencia. No tiene relación con las empresas mencionadas en las fuentes.</p></div><nav aria-label="Secundaria"><a href="#politicas">Políticas y datos</a><a href="#funciona">Cómo funciona</a><a href="#creador">Creador</a><a href="https://github.com/Jdpachon9/pricex-2" target="_blank" rel="noopener">Código del proyecto</a></nav></div></footer>
+
+<button class="fab" id="fab" type="button"><svg aria-hidden="true" style="--m:#fff;--n:#9A1459"><use href="#marca"/></svg>Pregúntale a Lili</button>
+<div class="velo" id="velo" hidden></div>
+<aside class="lado" id="chat" role="dialog" aria-modal="true" aria-label="Chat con Lili" hidden>
+<header><svg aria-hidden="true"><use href="#marca"/></svg><div><b>Lili</b><span id="iaE">Asesora virtual</span></div><button class="ib" id="chatR" type="button" aria-label="Empezar de nuevo"><svg class="i"><use href="#i-ref"/></svg></button><button class="ib" data-cerrar type="button" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></header>
+<div class="log" id="log" role="log" aria-live="polite"></div>
+<form class="comp" id="cF"><input id="cI" type="text" maxlength="400" autocomplete="off" placeholder="Escríbele a Lili" aria-label="Mensaje para Lili"><button class="env" type="submit" aria-label="Enviar"><svg class="i"><use href="#i-env"/></svg></button></form>
+</aside>
+<aside class="lado" id="carro" role="dialog" aria-modal="true" aria-label="Carrito" hidden>
+<header><div><b>Tu carrito</b></div><button class="ib" data-cerrar type="button" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></header>
+<div class="cuer" id="carC"></div><div class="pielado" id="carP"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="lili.js"></script>
+<script src="negocio.js"></script>
+<script src="tienda.js"></script>
+</body>
+</html>

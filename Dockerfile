@@ -3,11 +3,12 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
-RUN pip install --no-cache-dir "google-genai>=1.0" "gspread>=6.0"
+RUN pip install --no-cache-dir "google-genai>=1.0" "gspread>=6.0" "quickjs==1.19.4"
 
 COPY pricex/ pricex/
 COPY canales/ canales/
 COPY datos/catalogo_simulado.json datos/
+COPY tienda/lili.js tienda/catalogo.json tienda/
 
 RUN useradd --create-home lili
 USER lili

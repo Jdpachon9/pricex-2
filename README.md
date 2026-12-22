@@ -40,7 +40,7 @@ La etapa actual del proyecto lleva a Lili a un negocio concreto: una óptica. Re
 
 En la prueba de concurrencia, 30 personas piden al mismo tiempo el último marco por los tres canales: una lo aparta y las otras 29 reciben una alternativa. El servidor se ha probado con mensajes simulados y aún no está conectado a cuentas reales de Meta.
 
-La etapa anterior, una tienda con pago contraentrega, se conserva en la etiqueta [`tienda-contraentrega`](https://github.com/Jdpachon9/pricex-2/tree/tienda-contraentrega).
+La etapa anterior, una tienda con pago contraentrega, se conserva en el [historial del repositorio](https://github.com/Jdpachon9/pricex-2/tree/c7c17ee/tienda).
 
 ## Próximos pasos
 

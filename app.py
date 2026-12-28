@@ -407,7 +407,7 @@ def mostrar_creador():
          '<a href="https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/" target="_blank" rel="noopener">'
          'LinkedIn</a><a href="https://github.com/Jdpachon9" target="_blank" rel="noopener">GitHub</a>'
          '<a href="https://jdpachon9.github.io/pricex-tecompro/" target="_blank" rel="noopener">Trayectoria</a></div>')
-    html('<div class="px-firma"><a href="https://github.com/Jdpachon9" target="_blank" rel="noopener">'
+    html('<div class="px-firma"><a href="https://juandavidpachonmoya.com/" target="_blank" rel="noopener">'
          f'<img src="{MARCA_CREADOR}/jd-linea.svg" alt="Juan David Pachón Moya"></a></div>')
 
 

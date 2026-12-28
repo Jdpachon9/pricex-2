@@ -57,6 +57,8 @@ body {
 .columna { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 28px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.15; margin: 0; text-wrap: balance; }
 h1 { font-size: 34px; letter-spacing: -0.01em; }
+.titulo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.titulo img { display: block; width: auto; height: 26px; }
 h2 { font-size: 22px; }
 h3 { font-size: 17px; }
 p { margin: 0; }
@@ -181,7 +183,7 @@ footer { font-size: 14px; color: var(--tenue); border-top: 1px solid var(--linea
 <body>
 <main class="columna">
   <header>
-    <h1>Lili</h1>
+    <div class="titulo"><h1>Lili</h1><a href="https://github.com/Jdpachon9" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../marca/jd-linea-claro.svg"><img src="../marca/jd-linea.svg" width="204" height="26" alt="Juan David Pachón Moya"></picture></a></div>
     <p>Un asistente de compras: le escribes lo que quieres en una frase, revisa decenas de publicaciones y te muestra las 3 mejores, con el porqué. La IA entiende el pedido, las reglas eligen y la persona compra.</p>
     <p class="tenue chico">Tres versiones con los mismos datos: sin IA (patrones de texto), v1 (un agente de IA) y v2 (un equipo de agentes con tareas fijas; el revisor quedó apagado después de la primera medición). Catálogo simulado de 205 publicaciones, congelado el 22 de noviembre de 2026. Precios, vendedores y entregas son inventados. Proyecto de portafolio, no afiliado a Mercado Libre.</p>
   </header>

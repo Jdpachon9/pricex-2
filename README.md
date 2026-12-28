@@ -1,3 +1,5 @@
+<p><a href="https://github.com/Jdpachon9"><picture><source media="(prefers-color-scheme: dark)" srcset="marca/jd-linea-claro.svg"><img src="marca/jd-linea.svg" alt="Juan David Pachón Moya" height="32"></picture></a></p>
+
 # Lili
 
 Lili es un asistente de compras. La persona escribe en lenguaje cotidiano («tele de 55 que no pase de 2 palos») y recibe tres opciones con la razón de cada elección. La conversación continúa («¿y en azul?») sin necesidad de repetir el pedido.

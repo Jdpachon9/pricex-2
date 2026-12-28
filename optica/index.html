@@ -126,9 +126,9 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 
 /* Creador */
 .cre{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px clamp(24px,4vw,56px);align-items:center}
-.cre>img{width:100%;height:auto;max-width:200px;aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--bt)}
+.jd-foto{position:relative;width:100%;max-width:200px}.jd-foto img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--bt)}.jd-foto .jd-sello{position:absolute;right:2%;bottom:2%;width:25%;background:none;box-shadow:0 0 0 4px #fff}
 .cre p+p,.txt p+p{margin-top:12px}.cre p{max-width:66ch}
-@media (max-width:640px){.cre{grid-template-columns:minmax(0,1fr)}.cre>img{max-width:132px}}
+@media (max-width:640px){.cre{grid-template-columns:minmax(0,1fr)}.jd-foto{max-width:132px}}
 .tra{margin-top:20px}
 .tra li{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid var(--line)}
 .tra li>b{color:var(--b);font-weight:600}.tra span b{display:block}
@@ -188,6 +188,8 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 .txt{max-width:72ch}.txt h2{margin-top:34px;margin-bottom:8px;font-size:22px}
 .ptop{padding-block:clamp(28px,4vw,48px) 26px}.ptop .mut{margin-top:12px;max-width:62ch;font-size:18px}
 
+.jd-firma{display:inline-block;margin-top:20px}.jd-firma img{display:block;width:auto;height:28px}
+.jd-video{position:relative;display:block}.jd-video::after{content:"";position:absolute;top:5%;right:2.6%;width:7%;aspect-ratio:58/61;background:url(../marca/jd-marca-blanca.svg) center/contain no-repeat;opacity:.84;pointer-events:none}
 .foot{border-top:2px solid var(--line);padding-block:32px 110px;font-size:15px;color:var(--mut)}
 .foot .w{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px 60px}
 .foot nav{display:flex;flex-wrap:wrap;gap:4px 24px}.foot nav a{min-height:44px;display:flex;align-items:center}
@@ -221,6 +223,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 @keyframes ent{from{transform:translateX(40px);opacity:.4}}@keyframes pop{from{opacity:0;transform:translateY(5px)}}
 
 /* Lo propio de la óptica */
+.hero .w{position:relative}.jd-agua{position:absolute;top:26px;right:clamp(16px,3vw,32px);opacity:.55;pointer-events:none}
 .hero .marcos{position:relative;display:grid;gap:clamp(6px,1.4vw,18px);justify-items:center}
 .hero .marcos img{display:block;width:min(100%,430px);height:auto}
 .hero .marcos img:nth-child(2){margin-left:12%}.hero .marcos img:nth-child(3){margin-right:10%}
@@ -314,6 +317,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 <!-- Inicio -->
 <section data-v="inicio">
 <div class="hero"><div class="w">
+<img class="jd-agua" src="../marca/jd-marca-blanca.svg" width="34" height="36" alt="">
 <div>
 <h1 tabindex="-1">Encuentra el marco que te queda bien</h1>
 <p class="sub">Lili te ayuda a elegir, guarda el marco a tu nombre y agenda tu examen de la vista en la misma conversación.</p>
@@ -375,7 +379,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 <li><b>2026</b><span><b>Quilate</b>Fintech en etapa de piloto para la pequeña y mediana minería. Cada venta de mineral se paga por Bre‑B y queda registrada, y ese historial le permite al minero pedir crédito. <a href="https://quilate.com.co/" target="_blank" rel="noopener">Visitar Quilate</a></span></li>
 <li><b>2026</b><span><b>Lili</b>Asesora de ventas por chat. Empezó comparando precios y hoy atiende una óptica: recomienda, agenda y lleva el inventario.</span></li></ul></div>
 <div><h2>Lo que aprendí y aplico aquí</h2><p style="margin-top:14px">Con cerca de 30 negocios en Tecompro.co vi el mismo problema: el inventario se abandona cuando llenarlo da más trabajo que vender. Por eso aquí se escribe «vendí un Cocora», y listo.</p><p style="margin-top:12px">También aprendí a decir lo que un producto no hace. Lili no diagnostica, no inventa precios y no guarda tu fórmula.</p>
-<figure style="margin-top:22px"><a href="https://jdpachon9.github.io/pricex-tecompro/" target="_blank" rel="noopener"><img src="entrevista.jpg" alt="Juan David Pachón en la entrevista de la Universidad Sergio Arboleda" width="960" height="540" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px"></a><figcaption class="peq mut" style="margin-top:8px">Entrevista de la Universidad Sergio Arboleda sobre Tecompro.co, 2020. Está completa en mi <a href="https://jdpachon9.github.io/pricex-tecompro/" target="_blank" rel="noopener">página de trayectoria</a>.</figcaption></figure></div></div></div></section>
+<figure style="margin-top:22px"><a class="jd-video" href="https://jdpachon9.github.io/pricex-tecompro/" target="_blank" rel="noopener"><img src="entrevista.jpg" alt="Juan David Pachón en la entrevista de la Universidad Sergio Arboleda" width="960" height="540" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px"></a><figcaption class="peq mut" style="margin-top:8px">Entrevista de la Universidad Sergio Arboleda sobre Tecompro.co, 2020. Está completa en mi <a href="https://jdpachon9.github.io/pricex-tecompro/" target="_blank" rel="noopener">página de trayectoria</a>.</figcaption></figure></div></div></div></section>
 
 <!-- Políticas -->
 <section data-v="politicas" hidden><div class="w"><div class="ptop"><h1 tabindex="-1">Políticas y datos</h1><p class="mut">Así funcionarían en la versión final. Hoy es una demostración: no vende, no cobra y no agenda citas reales.</p></div><div class="txt" style="padding-bottom:64px">
@@ -388,7 +392,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 
 </main>
 
-<footer class="foot"><div class="w"><div><svg width="60" height="33" aria-hidden="true"><use href="#palabra"/></svg><p style="margin-top:12px;max-width:62ch">Lili es un proyecto de Juan David Pachón Moya en etapa de MVP. Los marcos son diseños de ejemplo, sin relación con ninguna marca.</p></div><nav aria-label="Secundaria"><a href="#politicas">Políticas y datos</a><a href="#panel">Panel de la óptica</a><a href="#creador">Creador</a></nav></div></footer>
+<footer class="foot"><div class="w"><div><svg width="60" height="33" aria-hidden="true"><use href="#palabra"/></svg><p style="margin-top:12px;max-width:62ch">Lili es un proyecto de Juan David Pachón Moya en etapa de MVP. Los marcos son diseños de ejemplo, sin relación con ninguna marca.</p><a class="jd-firma" href="https://github.com/Jdpachon9" target="_blank" rel="noopener"><img src="../marca/jd-linea.svg" width="220" height="28" alt="Juan David Pachón Moya" loading="lazy"></a></div><nav aria-label="Secundaria"><a href="#politicas">Políticas y datos</a><a href="#panel">Panel de la óptica</a><a href="#creador">Creador</a></nav></div></footer>
 
 <button class="fab" id="fab" type="button"><svg aria-hidden="true" style="--m:#fff;--n:#9A1459"><use href="#marca"/></svg>Pregúntale a Lili</button>
 <div class="velo" id="velo" hidden></div>

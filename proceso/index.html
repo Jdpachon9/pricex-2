@@ -48,7 +48,8 @@ a { color: inherit; }
 /* Barra superior, igual a la del caso PriceX–Tecompro.co */
 .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; }
-.top__name { font-weight: 700; color: var(--teal); text-decoration: none; letter-spacing: -0.01em; }
+.top__name { display: block; text-decoration: none; }
+.top__name img { display: block; width: auto; height: 30px; }
 .top__links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px clamp(14px, 2.4vw, 28px); font-size: 0.9375rem; }
 .top__links a { text-decoration: none; color: var(--muted); }
 .top__links a:hover { color: var(--ink); }
@@ -161,7 +162,7 @@ a { color: inherit; }
 
 <header class="top">
   <div class="wrap">
-    <a class="top__name" href="#inicio">Juan David Pachón Moya</a>
+    <a class="top__name" href="#inicio"><img src="../marca/jd-linea.svg" width="236" height="30" alt="Juan David Pachón Moya"></a>
     <nav class="top__links" aria-label="Secciones">
       <a class="hide-sm" href="#bitacora">La bitácora</a>
       <a class="hide-sm" href="#experiencia">La experiencia</a>

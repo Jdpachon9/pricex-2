@@ -56,7 +56,11 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif}
 [data-testid="stSidebar"] .stButton button:hover{border-color:#8D1BF4;color:#8D1BF4}
 .stTabs [data-baseweb="tab"][aria-selected="true"] p{color:#8D1BF4;font-weight:600}
 .px-creador{display:flex;align-items:center;gap:16px;margin:.4rem 0 1.1rem}
-.px-creador img{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;background:#F6F0FF}
+.px-foto{position:relative;flex:none;width:88px;height:88px}
+.px-foto img{width:88px;height:88px;border-radius:50%;object-fit:cover;background:#F6F0FF}
+.px-foto img+img{position:absolute;right:-4px;bottom:-3px;width:30px;height:30px;background:none;box-shadow:0 0 0 2.5px #FFFFFF}
+.px-firma{margin:.6rem 0 1rem}
+.px-firma img{width:auto;height:28px}
 .px-creador b{display:block;font-size:1.15rem;color:#16141F}
 .px-creador span{display:block;color:#5B5670}
 .px-enlaces a{display:inline-block;margin:.2rem .5rem .6rem 0;padding:.4rem 1rem;border:1px solid #8D1BF4;
@@ -383,11 +387,13 @@ def mostrar_tablero():
 
 # ---------------------------------------------------------------- el creador
 FOTO_CREADOR = "https://avatars.githubusercontent.com/u/220269138?v=4&s=200"
+MARCA_CREADOR = "https://jdpachon9.github.io/pricex-2/marca"    # el logo de Juan David, desde GitHub Pages
 
 
 def mostrar_creador():
     st.markdown("### Quién creó a Lili")
-    html(f'<div class="px-creador"><img src="{FOTO_CREADOR}" alt="Juan David Pachón Moya">'
+    html(f'<div class="px-creador"><div class="px-foto"><img src="{FOTO_CREADOR}" alt="Juan David Pachón Moya">'
+         f'<img src="{MARCA_CREADOR}/jd-icono-redondo.svg" alt=""></div>'
          '<div><b>Juan David Pachón Moya</b><span>Creador del producto · Ingeniero industrial</span></div></div>')
     st.markdown("Juan David es ingeniero industrial, con profundización en economía, y cursa la especialización en "
                 "Analítica de Datos. Su trabajo une el desarrollo de productos digitales, el análisis de datos y la "
@@ -401,6 +407,8 @@ def mostrar_creador():
          '<a href="https://www.linkedin.com/in/juan-david-pachon-moya-00554417b/" target="_blank" rel="noopener">'
          'LinkedIn</a><a href="https://github.com/Jdpachon9" target="_blank" rel="noopener">GitHub</a>'
          '<a href="https://jdpachon9.github.io/pricex-tecompro/" target="_blank" rel="noopener">Trayectoria</a></div>')
+    html('<div class="px-firma"><a href="https://github.com/Jdpachon9" target="_blank" rel="noopener">'
+         f'<img src="{MARCA_CREADOR}/jd-linea.svg" alt="Juan David Pachón Moya"></a></div>')
 
 
 # ---------------------------------------------------------------- la página

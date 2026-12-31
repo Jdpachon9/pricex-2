@@ -274,7 +274,10 @@ fetch('catalogo.json').then(r => r.json()).then(c => {
   const rep = {'redondo': 'cocora', 'cuadrado': 'sumapaz', 'rectangular': 'barichara', 'aviador': 'chicamocha', 'ojo de gato': 'tayrona', 'hexagonal': 'guatape', 'ovalado': 'cristales', 'mariposa': 'macondo', 'ceja': 'monserrate'};
   $('formas').innerHTML = Object.entries(rep).map(([f, id]) => `<a href="#f-${encodeURIComponent(f)}"><img src="marcos/${id}-f.webp" alt="" width="1000" height="440" loading="lazy">${esc(CAT.formas[f])}</a>`).join('') + '<a href="#marcos" style="align-content:center">Ver todos</a>';
   $('heroS').innerHTML = ['Algo liviano para todo el día', 'Quiero el examen de la vista', 'No sé cuál me queda'].map(t => `<button type="button" data-chat="${t}">${t}</button>`).join('');
+  /* Un enlace puede llegar con la pregunta hecha: optica/#cara-redonda */
+  const pregunta = {'cara-redonda': 'Tengo la cara redonda. ¿Qué gafas me quedan bien?'}[location.hash.slice(1)];
   mostrar(); addEventListener('hashchange', mostrar);
+  if (pregunta) { history.replaceState(null, '', location.pathname); abrir(); decir(pregunta); }
   document.querySelectorAll('[data-tres]').forEach(c => mirar ? mirar.observe(c) : tresChats(c));
 }).catch(e => { console.error(e); $('gIni').innerHTML = '<p>No se pudo cargar el catálogo. Recarga la página.</p>'; });
 }

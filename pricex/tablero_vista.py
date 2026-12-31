@@ -10,7 +10,7 @@ from html import escape as _escape
 
 from .reglas import MOTIVOS
 from .respuesta import FRASES_MOTIVO
-from .tablero import AGENTES, NOMBRE_VERSION_CORTO, RESULTADOS, SITUACIONES, nombre_producto, usd
+from .tablero import AGENTES, NOMBRE_VERSION_CORTO, RESULTADOS, SITUACIONES, costo_en_pesos, nombre_producto
 from .texto import decimal, pesos
 
 AZUL = "#8d1bf4"  # morado de la identidad original de PriceX (se deja el nombre para no tocar el resto)
@@ -172,7 +172,7 @@ def tabla_corridas(filas):
     cuerpo = ""
     for f in filas:
         corrida = "Línea base" if f["corrida"] is None else f"Corrida {f['corrida']}"
-        costo = usd(f["costo_usd"]) if f["costo_usd"] else "Sin IA"
+        costo = costo_en_pesos(f["costo_usd"]) if f["costo_usd"] else "Sin IA"
         segundos = f"{decimal(f['segundos'], 1)} s" if f["segundos"] else "—"
         cuerpo += (f"<tr><td>{escape(NOMBRE_VERSION_CORTO.get(f['version'], f['version']))}</td><td>{escape(corrida)}</td>"
                    f"<td class='n'>{f['top1']} de {f['recomendables']}</td><td class='n'>{f['graves']}</td>"

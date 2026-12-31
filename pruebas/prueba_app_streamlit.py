@@ -228,7 +228,7 @@ revisar(r["modo"] == "multiagente" and r["decision"]["opciones"][0]["id"] == "MC
 revisar(any(t == "desplegable: Qué hizo cada agente" for _, t in st.pantalla), "se muestra la traza de los agentes")
 revisar(st.session_state.mensajes_ia == 2, "cuenta los mensajes con IA de la visita")
 correr_app(st, elecciones={"tablero_fuente": "Tu conversación"})
-revisar(metrica(st, "Mensajes") == "2" and (metrica(st, "Costo por mensaje") or "").startswith("US$"),
+revisar(metrica(st, "Mensajes") == "2" and (metrica(st, "Costo por mensaje") or "").startswith("$"),
         "«Tu conversación» muestra los 2 mensajes y el costo con IA")
 pantalla = " ".join(t for _, t in st.pantalla)
 revisar("Coordinador" in pantalla and "Intérprete" in pantalla, "el tablero muestra lo que hizo cada agente")

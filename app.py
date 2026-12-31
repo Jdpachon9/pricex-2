@@ -19,13 +19,13 @@ from pricex import tablero_vista as vista
 from pricex.agente import Asistente
 from pricex.catalogo import CatalogoSimulado
 from pricex.hoja import conectar as conectar_hoja
-from pricex.config import FECHA_HOY
+from pricex.config import DOLAR_EN_PESOS, FECHA_HOY
 from pricex.multiagente import Conversacion, Equipo, atender_uniendo
 from pricex.reglas import MOTIVOS
 from pricex.respuesta import FRASES_MOTIVO, nombre_publicacion, texto_calificacion, texto_vendedor
 from pricex.sensibles import tapar_datos_sensibles
-from pricex.tablero import (comparar_corridas, corridas_de, lectura_corridas, COLUMNAS_CSV, RegistroDeUso, a_csv, evento_de, eventos_de_pruebas, filtrar, lecturas,
-                            marcas_del_catalogo, nombre_producto, porcentaje, resumen, usd)
+from pricex.tablero import (comparar_corridas, corridas_de, lectura_corridas, COLUMNAS_CSV, RegistroDeUso, a_csv, costo_en_pesos, evento_de, eventos_de_pruebas,
+                            filtrar, lecturas, marcas_del_catalogo, nombre_producto, porcentaje, resumen)
 from pricex.texto import fecha_larga, pesos
 
 RAIZ = Path(__file__).resolve().parent
@@ -356,8 +356,9 @@ def mostrar_tablero():
               help="Mensajes que terminaron con al menos una opción que cumple todo lo pedido.")
     k3.metric("Preguntó o aclaró", f"{porcentaje(r['preguntar_o_aclarar'], r['mensajes'])} %",
               help="Mensajes en los que faltaba información o se pidió algo que el asistente no hace.")
-    k4.metric("Costo por mensaje", usd(r["costo_promedio_usd"]) if r["costo_promedio_usd"] else "Sin IA",
-              help="Promedio de los mensajes atendidos con IA, con los precios de Gemini 3.5 Flash-Lite.")
+    k4.metric("Costo por mensaje", costo_en_pesos(r["costo_promedio_usd"]) if r["costo_promedio_usd"] else "Sin IA",
+              help="Promedio de los mensajes atendidos con IA, en pesos, con los precios de Gemini 3.5 Flash-Lite de noviembre de 2026 y un "
+                   f"dólar de {pesos(DOLAR_EN_PESOS)}.")
 
     if r["calidad"] and r["calidad"]["recomendables"]:
         html(vista.seccion("¿Qué tan bien elige?", frases.get("¿Qué tan bien elige?")))

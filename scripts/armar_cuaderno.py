@@ -135,6 +135,7 @@ REDACTAR_CON_IA = True
 REDACTAR_VARIANTES = False
 PRECIO_ENTRADA_USD = 0.30         # por millón de tokens de entrada
 PRECIO_SALIDA_USD = 2.50          # por millón de tokens de salida (incluye los de "pensar")
+DOLAR_EN_PESOS = 3300             # TRM de mediados de noviembre de 2026, para mostrar los costos en pesos
 
 print(f"El «hoy» de la simulación es {FECHA_HOY:%d/%m/%Y}: el día en que se congeló el catálogo.")
 ''')
@@ -667,7 +668,7 @@ for version in ("v1", "v2"):
                        "segundos (mediana)": round(statistics.median(tiempos), 1) if tiempos else None,
                        "segundos (máximo)": round(max(tiempos), 1) if tiempos else None,
                        "tokens de entrada": r["tokens_entrada"], "tokens de salida": r["tokens_salida"],
-                       "US$ por 1.000": round(1000 * costo / len(filas), 2) if r["tokens_entrada"] else None})
+                       "pesos por 1.000": round(1000 * costo * DOLAR_EN_PESOS / len(filas)) if r["tokens_entrada"] else None})
 display(pd.DataFrame(costos))
 print("En conversaciones, cada fila es una conversación completa (dos mensajes).")
 ''')

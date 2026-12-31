@@ -334,8 +334,10 @@ def nombre_producto(clave):
     return PRODUCTOS[clave][1] if clave in PRODUCTOS else "sin producto"
 
 
-def usd(valor):
-    return "US$ " + (f"{valor:.4f}".replace(".", ",") if valor < 0.01 else decimal(valor, 2))
+def costo_en_pesos(dolares):
+    """El costo del modelo, que Google cobra en dólares: 0.00122 -> «$4,0»."""
+    valor = dolares * DOLAR_EN_PESOS
+    return pesos(valor) if valor >= 100 else "$" + decimal(valor, 1)
 
 
 def lecturas(r):
@@ -424,7 +426,7 @@ def lecturas(r):
     if r["costo_promedio_usd"]:
         en_pesos = r["costo_promedio_usd"] * DOLAR_EN_PESOS
         comision = COMISION_AFILIADO * COMPRA_PROMEDIO
-        frase = (f"Un mensaje con IA cuesta en promedio {usd(r['costo_promedio_usd'])} (unos {pesos(en_pesos)}). Con "
+        frase = (f"Un mensaje con IA cuesta en promedio {costo_en_pesos(r['costo_promedio_usd'])}. Con "
                  f"{round(100 * COMISION_AFILIADO)} % de comisión sobre una compra de {pesos(COMPRA_PROMEDIO)}, una venta "
                  f"paga {pesos(comision / en_pesos).replace('$', '')} mensajes.")
         frases.append(("¿Cuánto cuesta y cuánto vale?", frase))

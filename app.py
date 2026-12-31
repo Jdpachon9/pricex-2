@@ -6,6 +6,7 @@ de la app, nunca en el código. Sin clave, o si se acaba la cuota del día, la p
 Para probarla en tu computador: pip install -r requirements.txt && streamlit run app.py
 """
 import os
+import sys
 import tempfile
 import time
 import uuid
@@ -14,6 +15,24 @@ from pathlib import Path
 
 import streamlit as st
 from PIL import Image
+
+
+def poner_al_dia():
+    """Al publicar una versión nueva, Streamlit vuelve a ejecutar este archivo, pero conserva en memoria los módulos de pricex/ que ya
+    había importado. Si alguno cambió, se descartan todos: así la página no mezcla dos versiones del programa."""
+    archivos = sorted((Path(__file__).resolve().parent / "pricex").glob("*.py"))
+    sello = tuple((a.name, a.stat().st_mtime_ns, a.stat().st_size) for a in archivos)
+    cargado = sys.modules.get("pricex")
+    if cargado is not None and getattr(cargado, "SELLO", None) != sello:
+        for nombre in [n for n in list(sys.modules) if n == "pricex" or n.startswith("pricex.")]:
+            sys.modules.pop(nombre, None)
+        st.cache_data.clear()
+        st.cache_resource.clear()
+    import pricex
+    pricex.SELLO = sello
+
+
+poner_al_dia()
 
 from pricex import tablero_vista as vista
 from pricex.agente import Asistente

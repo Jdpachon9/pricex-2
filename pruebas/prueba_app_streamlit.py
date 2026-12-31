@@ -38,12 +38,25 @@ class Secretos(dict):
         return super().get(nombre, defecto)
 
 
+class Memoria:
+    """El st.cache_data y el st.cache_resource de mentira: guardan lo que devuelve cada función hasta que se limpian."""
+    def __init__(self, st):
+        self.st = st
+
+    def __call__(self, funcion=None, **opciones):
+        return self.st._cache(funcion, **opciones)
+
+    def clear(self):
+        self.st._memoria.clear()
+
+
 class StreamlitFalso(tipos.ModuleType):
     def __init__(self, secretos):
         super().__init__("streamlit")
         self.session_state, self.secrets = Sesion(), Secretos(secretos)
         self.pantalla, self.entrada, self.clics, self._memoria, self.elecciones = [], None, set(), {}, {}
         self.sidebar = Bloque(self, "barra lateral")
+        self.cache_data = self.cache_resource = Memoria(self)
 
     def _anotar(self, tipo, texto=""):
         self.pantalla.append((tipo, str(texto)))
@@ -59,8 +72,6 @@ class StreamlitFalso(tipos.ModuleType):
                 return self._memoria[llave]
             return envuelta
         return decorar(funcion) if funcion else decorar
-
-    cache_resource = cache_data = _cache
 
     def set_page_config(self, **_): pass
     def title(self, t): self._anotar("título", t)
@@ -252,6 +263,15 @@ correr_app(st)
 st.session_state.mensajes_ia = 20
 correr_app(st, "Xiaomi Smart Band 9")
 revisar(ultima(st)["modo"] == "sin IA", "al llegar a 20 mensajes con IA, sigue sin IA")
+
+# 5. Se publica una versión nueva mientras la página está abierta: Streamlit conserva en memoria los módulos anteriores
+registro_nuevo()
+viejo = sys.modules["pricex.tablero"]
+del viejo.costo_en_pesos          # así quedó la página el 31 de diciembre de 2026: app.py nuevo con un tablero.py anterior
+sys.modules["pricex"].SELLO = ("una versión anterior",)
+st = StreamlitFalso({})
+correr_app(st, "Xiaomi Smart Band 9")
+revisar(sys.modules["pricex.tablero"] is not viejo and ultima(st)["mensaje"], "si el programa cambió, la página carga la versión nueva completa")
 import shutil  # noqa: E402
 shutil.rmtree(CARPETA_REGISTROS)
 print("\nPrueba de la página: todo bien.")

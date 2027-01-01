@@ -29,14 +29,60 @@ import re
 import sqlite3
 import threading
 import time
+import urllib.error
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import quickjs
 
-from canales.whatsapp import API, crear_llamar, dia_de, firma_valida, motivo
+API = "https://graph.facebook.com/v25.0"
+COLOMBIA = timezone(timedelta(hours=-5))
+
+
+def dia_de(segundos):
+    return datetime.fromtimestamp(segundos, COLOMBIA).date().isoformat()
+
+
+def firma_valida(cuerpo, firma, secreto):
+    """Meta firma cada aviso con la clave secreta de la app (encabezado X-Hub-Signature-256)."""
+    if not secreto or not firma or not firma.startswith("sha256="):
+        return False
+    esperada = hmac.new(secreto.encode(), cuerpo, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(esperada, firma[len("sha256="):])
+
+
+def motivo(error):
+    """Qué falló, sin teléfonos ni textos: el código HTTP y el mensaje de error de Meta."""
+    if isinstance(error, urllib.error.HTTPError):
+        try:
+            detalle = json.loads(error.read() or b"{}").get("error") or {}
+            return f"HTTP {error.code}: {detalle.get('message', '')} (código {detalle.get('code', '?')})"[:200]
+        except Exception:
+            return f"HTTP {error.code}"
+    return type(error).__name__
+
+
+def crear_llamar(clave, modelo):
+    """Una consulta a Gemini."""
+    from google import genai
+    from google.genai import types
+    cliente = genai.Client(api_key=clave)
+
+    def llamar(instrucciones, mensaje):
+        inicio = time.time()
+        r = cliente.models.generate_content(
+            model=modelo, contents=mensaje,
+            config=types.GenerateContentConfig(system_instruction=instrucciones, response_mime_type="application/json"))
+        uso = getattr(r, "usage_metadata", None)
+        return {"texto": r.text or "", "segundos": round(time.time() - inicio, 2),
+                "tokens_entrada": getattr(uso, "prompt_token_count", None),
+                "tokens_salida": (getattr(uso, "candidates_token_count", None) or 0)
+                + (getattr(uso, "thoughts_token_count", None) or 0)}
+    return llamar
+
 
 OPTICA = Path(__file__).resolve().parents[1] / "optica"
 URL_PUBLICA = "https://jdpachon9.github.io/pricex-2/optica/"

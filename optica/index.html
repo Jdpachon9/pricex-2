@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Política de seguridad. El navegador solo acepta programas de este sitio, escritos en archivos .js y nunca dentro del HTML, y
+     solo carga o envía datos a las direcciones de la lista. Para usar un recurso de otra dirección, primero se agrega aquí. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Lili, asesora de tu óptica</title>
 <meta name="author" content="Juan David Pachón Moya">
 <meta name="description" content="Lili te ayuda a elegir el marco, lo guarda a tu nombre y agenda tu examen de la vista. Demostración para ópticas.">
@@ -411,6 +415,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 <input type="file" id="csv" accept=".csv,text/csv" class="sr" tabindex="-1" aria-label="Cargar lista de marcos">
 <div class="toast" id="toast" role="status"></div>
 
+<script src="../marco.js"></script>
 <script src="inventario.js"></script>
 <script src="lili.js"></script>
 <script src="optica.js"></script>

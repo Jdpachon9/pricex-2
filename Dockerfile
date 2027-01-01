@@ -3,7 +3,8 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
-RUN pip install --no-cache-dir "google-genai>=1.0" "quickjs==1.19.4"
+COPY canales/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY canales/ canales/
 COPY optica/lili.js optica/inventario.js optica/catalogo.json optica/

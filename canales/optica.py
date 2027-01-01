@@ -40,6 +40,13 @@ import quickjs
 
 API = "https://graph.facebook.com/v25.0"
 COLOMBIA = timezone(timedelta(hours=-5))
+MAX_AVISO = 1_000_000  # lo máximo que se acepta en un aviso, en bytes
+ESPERA = 20  # segundos que una conexión puede pasar callada antes de cerrarla
+# Van en todas las respuestas: el servidor no se puede mostrar dentro de otra página y el navegador no adivina el tipo de archivo
+CABECERAS = {
+    "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer",
+    "Strict-Transport-Security": "max-age=31536000", "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+}
 
 
 def dia_de(segundos):
@@ -51,7 +58,8 @@ def firma_valida(cuerpo, firma, secreto):
     if not secreto or not firma or not firma.startswith("sha256="):
         return False
     esperada = hmac.new(secreto.encode(), cuerpo, hashlib.sha256).hexdigest()
-    return hmac.compare_digest(esperada, firma[len("sha256="):])
+    # En bytes: una firma inventada con tildes u otros símbolos se rechaza en vez de causar un error
+    return hmac.compare_digest(esperada.encode(), firma[len("sha256="):].encode("utf-8", "replace"))
 
 
 def motivo(error):
@@ -423,6 +431,16 @@ def crear_servidor(lili, verify_token, app_secret, tareas_token, puerto):
     igual = lambda a, b: bool(b) and hmac.compare_digest(a.encode(), b.encode())
 
     class Manejador(BaseHTTPRequestHandler):
+        timeout = ESPERA
+
+        def version_string(self):  # sin decir qué programa ni qué versión corre
+            return "Lili"
+
+        def end_headers(self):
+            for nombre, valor in CABECERAS.items():
+                self.send_header(nombre, valor)
+            super().end_headers()
+
         def do_GET(self):
             url, q = urlparse(self.path), parse_qs(urlparse(self.path).query)
             if url.path != "/webhook":
@@ -431,10 +449,12 @@ def crear_servidor(lili, verify_token, app_secret, tareas_token, puerto):
             return self._fin(200, q.get("hub.challenge", [""])[0]) if ok else self._fin(403, "token incorrecto")
 
         def do_POST(self):
-            ruta, largo = urlparse(self.path).path, int(self.headers.get("Content-Length") or 0)
-            if largo > 1_000_000:
+            ruta, largo = urlparse(self.path).path, self.headers.get("Content-Length") or "0"
+            if not re.fullmatch(r"[0-9]{1,15}", largo):  # un tamaño negativo haría leer sin límite
+                return self._fin(400, "")
+            if int(largo) > MAX_AVISO:
                 return self._fin(413, "")
-            cuerpo = self.rfile.read(largo)
+            cuerpo = self.rfile.read(int(largo))
             if ruta == "/tareas":
                 return self._fin(200, str(lili.recordatorios())) if igual(self.headers.get("X-Tareas", ""), tareas_token) else self._fin(401, "")
             if ruta != "/webhook":
@@ -443,9 +463,15 @@ def crear_servidor(lili, verify_token, app_secret, tareas_token, puerto):
                 return self._fin(401, "firma inválida")
             try:
                 payload = json.loads(cuerpo)
-            except ValueError:
+            except (ValueError, RecursionError):
                 return self._fin(400, "")
-            lili.recibir(payload)
+            if not isinstance(payload, dict):
+                return self._fin(400, "")
+            try:
+                lili.recibir(payload)
+            except Exception as error:
+                print(f"No se pudo leer un aviso de Meta: {type(error).__name__}")
+                return self._fin(500, "")
             self._fin(200, "ok")
 
         def _fin(self, codigo, texto):

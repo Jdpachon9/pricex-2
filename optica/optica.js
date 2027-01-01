@@ -252,12 +252,12 @@ function inicio() {
 }
 function repintar() { ({inicio, marcos: catalogo, ficha: () => actual && marco(prod(actual)), examen, mios, panel})[vista]?.(); }
 function mostrar() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { h = ''; } // un enlace mal escrito abre el inicio
   let v = h || 'inicio';
   actual = null;
   if (h.startsWith('m-')) { actual = prod(h.slice(2)) ? h.slice(2) : prod(h) ? h : null; v = actual ? 'ficha' : 'marcos'; }
-  if (h.startsWith('f-')) { forma = CAT.formas[h.slice(2)] ? h.slice(2) : ''; v = 'marcos'; } else forma = '';
-  if (!document.querySelector(`[data-v="${v}"]`)) v = 'inicio';
+  if (h.startsWith('f-')) { forma = Object.keys(CAT.formas).includes(h.slice(2)) ? h.slice(2) : ''; v = 'marcos'; } else forma = '';
+  if (![...document.querySelectorAll('[data-v]')].some(s => s.dataset.v === v)) v = 'inicio';
   if (!(v === 'marcos' && buscando)) { consulta = ''; $('bus').value = ''; }
   buscando = false;
   const antes = vista; vista = v;

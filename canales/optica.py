@@ -19,6 +19,9 @@ Variables de entorno
 - BASE_DE_DATOS (ruta de SQLite), URL_PUBLICA (de donde salen las fotos) y GEMINI_API_KEY (opcional).
 Un canal sin sus variables queda apagado y los demás siguen funcionando.
 
+En Cloud Run va con una sola instancia (--max-instances 1): el inventario y los topes diarios viven en el servidor. Con varias
+se descuadrarían, y un abuso subiría la cuenta. Las claves van en Secret Manager (--set-secrets).
+
 Uso local: python3 -m canales.optica
 """
 import hashlib
